@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decameron — Giovanni Boccaccio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --parchment: #f5e9c9;
+    --parchment-dark: #e8d5a3;
+    --ink: #1a0f00;
+    --crimson: #8b1a1a;
+    --gold: #c8941a;
+    --gold-light: #e8b84b;
+    --brown: #4a2c0a;
+    --brown-light: #7a4f20;
+    --olive: #5c6b2e;
+    --shadow: rgba(26,15,0,0.25);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background-color: #2a1505;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(139,26,26,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, rgba(200,148,26,0.1) 0%, transparent 60%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8941a' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    min-height: 100vh;
+    color: var(--ink);
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(180deg, #1a0800 0%, #3d1a00 40%, #2a1505 100%);
+    border-bottom: 3px solid var(--gold);
+    padding: 2.5rem 1rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='200' height='200' viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='100' cy='100' r='80' stroke='%23c8941a' stroke-width='0.5' fill='none' opacity='0.15'/%3E%3Ccircle cx='100' cy='100' r='60' stroke='%23c8941a' stroke-width='0.5' fill='none' opacity='0.1'/%3E%3C/svg%3E") center/400px repeat;
+    opacity: 0.3;
+  }
+  .header-ornament {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+  }
+  header h1 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2rem, 6vw, 3.8rem);
+    color: var(--gold-light);
+    text-shadow: 0 2px 20px rgba(200,148,26,0.5), 0 0 60px rgba(200,148,26,0.2);
+    line-height: 1.15;
+    position: relative;
+  }
+  header .subtitle {
+    font-family: 'Cinzel', serif;
+    color: var(--parchment);
+    font-size: clamp(0.9rem, 2vw, 1.15rem);
+    letter-spacing: 0.2em;
+    margin-top: 0.5rem;
+    opacity: 0.85;
+  }
+  header .latin-motto {
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1rem;
+    margin-top: 0.75rem;
+    opacity: 0.7;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: linear-gradient(90deg, #1a0800, #2d1200, #1a0800);
+    border-bottom: 2px solid var(--gold);
+    padding: 0;
+    position: sticky; top: 0; z-index: 100;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav ul {
+    display: flex; list-style: none;
+    min-width: max-content;
+    margin: 0 auto;
+    max-width: 1100px;
+  }
+  nav ul li a {
+    display: block;
+    padding: 0.85rem 1.1rem;
+    color: var(--parchment-dark);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: all 0.25s;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+  }
+  nav ul li a:hover, nav ul li a.active {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+    background: rgba(200,148,26,0.08);
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .section {
+    display: none;
+    animation: fadeIn 0.4s ease;
+  }
+  .section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: linear-gradient(135deg, var(--parchment) 0%, #efe0b0 100%);
+    border: 1px solid var(--parchment-dark);
+    border-radius: 4px;
+    padding: 2rem 2.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 20px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.6);
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px solid rgba(200,148,26,0.2);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+
+  .section-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.6rem;
+    color: var(--crimson);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--gold);
+    text-shadow: 1px 1px 0 rgba(200,148,26,0.2);
+  }
+  .card-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.15rem;
+    color: var(--brown);
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+  }
+  p { font-size: 1.05rem; line-height: 1.8; color: #2a1505; margin-bottom: 0.75rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── ORNAMENTAL DIVIDER ── */
+  .divider {
+    text-align: center;
+    color: var(--gold);
+    font-size: 1.2rem;
+    margin: 1.5rem 0;
+    letter-spacing: 0.5em;
+    opacity: 0.7;
+  }
+
+  /* ── STRUCTURE TABLE ── */
+  .struct-grid {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0;
+  }
+  .struct-grid .day-label {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: var(--crimson);
+    padding: 0.5rem 1rem 0.5rem 0;
+    border-bottom: 1px solid var(--parchment-dark);
+    font-size: 0.9rem;
+  }
+  .struct-grid .day-theme {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--parchment-dark);
+    font-size: 0.95rem;
+    color: var(--brown);
+  }
+  .struct-grid .day-label:last-of-type,
+  .struct-grid .day-theme:last-of-type { border-bottom: none; }
+
+  /* ── TABS for Novelle ── */
+  .novella-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .novella-tab {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    padding: 0.4rem 0.75rem;
+    background: #3d1a00;
+    color: var(--parchment-dark);
+    border: 1px solid var(--brown-light);
+    border-radius: 2px;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.05em;
+  }
+  .novella-tab:hover { background: var(--crimson); color: var(--parchment); }
+  .novella-tab.active { background: var(--crimson); color: var(--parchment-dark); border-color: var(--gold); }
+
+  .novella-content { display: none; }
+  .novella-content.active { display: block; }
+
+  .novella-meta {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .badge-day { background: var(--crimson); color: var(--parchment); }
+  .badge-novella { background: var(--brown); color: var(--parchment-dark); }
+
+  .novella-section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--crimson);
+    margin: 1rem 0 0.35rem;
+    font-weight: 600;
+  }
+
+  /* ── CONFRONTO ORIGINALE / MODERNO ── */
+  .confronto-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 0.5rem 0 1rem;
+  }
+  @media (max-width: 640px) {
+    .confronto-grid { grid-template-columns: 1fr; }
+  }
+  .confronto-box {
+    border-radius: 3px;
+    padding: 1rem 1.25rem;
+  }
+  .confronto-box.orig {
+    background: linear-gradient(135deg, rgba(139,26,26,0.07), rgba(139,26,26,0.03));
+    border: 1px solid rgba(139,26,26,0.25);
+    border-top: 3px solid var(--crimson);
+  }
+  .confronto-box.mod {
+    background: linear-gradient(135deg, rgba(92,107,46,0.07), rgba(92,107,46,0.03));
+    border: 1px solid rgba(92,107,46,0.25);
+    border-top: 3px solid var(--olive);
+  }
+  .confronto-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+  }
+  .confronto-box.orig .confronto-label { color: var(--crimson); }
+  .confronto-box.mod .confronto-label { color: var(--olive); }
+  .confronto-box p { font-size: 0.95rem; line-height: 1.7; font-style: italic; margin: 0; }
+
+  /* ── TEMI NOVELLE APPROFONDITI ── */
+  .temi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-top: 0.5rem;
+  }
+  .tema-card {
+    background: linear-gradient(135deg, rgba(139,26,26,0.06), rgba(200,148,26,0.06));
+    border: 1px solid var(--parchment-dark);
+    border-top: 3px solid var(--gold);
+    border-radius: 3px;
+    padding: 1rem 1.25rem;
+  }
+  .tema-titolo {
+    font-family: 'Cinzel', serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: var(--crimson);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.5rem;
+  }
+  .tema-testo {
+    font-size: 0.93rem;
+    line-height: 1.72;
+    color: #2a1505;
+  }
+
+  /* ── TEMI KEY ── */
+  .theme-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .theme-card {
+    background: linear-gradient(135deg, var(--parchment) 0%, #f0dfa8 100%);
+    border: 1px solid var(--parchment-dark);
+    border-left: 4px solid var(--crimson);
+    border-radius: 3px;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 2px 10px var(--shadow);
+  }
+  .theme-card h3 {
+    font-family: 'Cinzel', serif;
+    color: var(--crimson);
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .theme-card p { font-size: 0.92rem; line-height: 1.65; }
+  .theme-ref {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    color: var(--brown-light);
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* ── GLOSSARY ── */
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  }
+  .gloss-item {
+    background: linear-gradient(135deg, var(--parchment) 0%, #f0dfa8 100%);
+    border: 1px solid var(--parchment-dark);
+    border-radius: 3px;
+    padding: 1rem 1.25rem;
+  }
+  .gloss-term {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--crimson);
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+  .gloss-def { font-size: 0.92rem; line-height: 1.6; }
+
+  /* ── QUIZ ── */
+  .quiz-container {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .quiz-progress {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--brown-light);
+    text-align: right;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.1em;
+  }
+  .quiz-progress-bar {
+    height: 4px;
+    background: var(--parchment-dark);
+    border-radius: 2px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--crimson), var(--gold));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+  .quiz-question {
+    background: linear-gradient(135deg, var(--parchment), #f0dfa8);
+    border: 1px solid var(--parchment-dark);
+    border-radius: 4px;
+    padding: 2rem 2.5rem;
+    box-shadow: 0 4px 20px var(--shadow);
+    position: relative;
+  }
+  .quiz-question::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px solid rgba(200,148,26,0.2);
+    border-radius: 2px;
+    pointer-events: none;
+  }
+  .quiz-q-num {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+  .quiz-q-text {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .quiz-options {
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .quiz-option {
+    display: flex; align-items: flex-start; gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.5);
+    border: 1.5px solid var(--parchment-dark);
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+  .quiz-option:hover:not(.disabled) {
+    background: rgba(200,148,26,0.12);
+    border-color: var(--gold);
+  }
+  .quiz-option.correct {
+    background: rgba(92,107,46,0.15);
+    border-color: var(--olive);
+    color: #2d3d0a;
+  }
+  .quiz-option.wrong {
+    background: rgba(139,26,26,0.1);
+    border-color: var(--crimson);
+    color: var(--crimson);
+  }
+  .quiz-option.disabled { cursor: default; }
+  .opt-letter {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--crimson);
+    min-width: 1.2rem;
+    padding-top: 1px;
+  }
+  .quiz-feedback {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    border-radius: 3px;
+    font-size: 0.95rem;
+    display: none;
+  }
+  .quiz-feedback.correct { background: rgba(92,107,46,0.15); color: #2d3d0a; border: 1px solid var(--olive); display: block; }
+  .quiz-feedback.wrong { background: rgba(139,26,26,0.1); color: var(--crimson); border: 1px solid var(--crimson); display: block; }
+
+  .quiz-nav {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 1.5rem;
+    gap: 1rem;
+  }
+  .btn {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.65rem 1.5rem;
+    border: 2px solid var(--gold);
+    background: #3d1a00;
+    color: var(--gold-light);
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+  .btn:hover { background: var(--crimson); color: var(--parchment); border-color: var(--crimson); }
+  .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-primary { background: var(--crimson); color: var(--parchment); border-color: var(--crimson); }
+  .btn-primary:hover { background: #6b1010; }
+
+  .quiz-score {
+    text-align: center;
+    padding: 3rem 2rem;
+    display: none;
+  }
+  .score-number {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 4rem;
+    color: var(--crimson);
+    display: block;
+    text-shadow: 2px 2px 0 rgba(200,148,26,0.3);
+  }
+  .score-label {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--brown);
+    margin: 0.5rem 0 1.5rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── INFO BOX ── */
+  .info-box {
+    background: linear-gradient(135deg, rgba(139,26,26,0.08), rgba(200,148,26,0.08));
+    border: 1px solid rgba(200,148,26,0.4);
+    border-left: 4px solid var(--crimson);
+    border-radius: 3px;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+  }
+  .info-box p { font-size: 0.95rem; color: var(--brown); }
+
+  ul.styled { padding-left: 1.5rem; margin: 0.5rem 0; }
+  ul.styled li { font-size: 1rem; line-height: 1.8; color: #2a1505; }
+  ul.styled li::marker { color: var(--crimson); }
+
+  /* ── DESTINATARI ── */
+  .dest-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* ── GENERE ── */
+  .feature-list {
+    list-style: none;
+    padding: 0;
+    display: flex; flex-direction: column; gap: 0.75rem;
+    margin: 1rem 0;
+  }
+  .feature-list li {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    font-size: 1rem; line-height: 1.7;
+  }
+  .feature-list li::before {
+    content: '◆';
+    color: var(--gold);
+    font-size: 0.6rem;
+    margin-top: 0.45rem;
+    flex-shrink: 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    color: rgba(200,148,26,0.4);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-ornament">✦ Giovanni Boccaccio · XIV Secolo ✦</div>
+  <h1>Decameron</h1>
+  <div class="subtitle">Guida completa per il Liceo · Terza Classe</div>
+  <div class="latin-motto">«Qui si legge d'amore, d'ingegno e di fortuna»</div>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="javascript:void(0)" class="nav-link active" data-section="titolo">Titolo</a></li>
+    <li><a href="javascript:void(0)" class="nav-link" data-section="struttura">Struttura</a></li>
+    <li><a href="javascript:void(0)" class="nav-link" data-section="destinatari">Destinatari</a></li>
+    <li><a href="javascript:void(0)" class="nav-link" data-section="genere">Genere Novella</a></li>
+    <li><a href="javascript:void(0)" class="nav-link" data-section="temi">Temi Chiave</a></li>
+    <li><a href="javascript:void(0)" class="nav-link" data-section="novelle">Le 10 Novelle</a></li>
+    <li><a href="javascript:void(0)" class="nav-link" data-section="lingua">Lingua e Stile</a></li>
+    <li><a href="javascript:void(0)" class="nav-link" data-section="italiano">Italiano Moderno</a></li>
+    <li><a href="javascript:void(0)" class="nav-link" data-section="glossario">Glossario</a></li>
+    <li><a href="javascript:void(0)" class="nav-link" data-section="quiz">Quiz</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ══════════════ TITOLO ══════════════ -->
+<section id="titolo" class="section active">
+  <div class="card">
+    <h2 class="section-title">Il Titolo</h2>
+    <p>Il termine <strong>Decameron</strong> è un neologismo coniato da Boccaccio stesso, composto da due parole greche: <em>déka</em> (dieci) e <em>hēméra</em> (giorno). Il titolo significa dunque letteralmente <strong>"opera dei dieci giorni"</strong>, con riferimento preciso alla struttura dell'opera: dieci giovani narratori raccontano ciascuno una novella al giorno per dieci giorni.</p>
+    <div class="divider">✦ ✦ ✦</div>
+    <p>Boccaccio compose il <em>Decameron</em> tra il <strong>1349 e il 1351</strong>, negli anni immediatamente successivi alla grande peste nera che devastò Firenze nel 1348. L'opera si apre proprio con la descrizione dell'epidemia, che fa da cornice narrativa a tutto il testo.</p>
+    <p>Sottotitolo originale: <em>«Prencipe Galeotto»</em> — allusione al personaggio dell'<em>Orlando</em> e del ciclo arturiano che fece da intermediario tra Lancillotto e Ginevra. È un riferimento al ruolo seducente del libro stesso, capace di avvicinare i lettori.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Composizione e trasmissione</h2>
+    <p>L'opera viene considerata il capolavoro della narrativa italiana medievale e il manifesto del <strong>realismo borghese</strong> trecentesco. Boccaccio elabora un volgare fiorentino raffinato e letterario, che diventerà modello per la prosa italiana per secoli.</p>
+    <p>Il manoscritto autografo parziale (codice <em>Hamilton 90</em>, conservato a Berlino) testimonia le revisioni dell'autore e consente di ricostruire le fasi redazionali dell'opera.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Contestualizzazione storica</h2>
+    <div class="info-box">
+      <p><strong>La Peste Nera (1347–1351)</strong> uccise tra il 30 e il 60% della popolazione europea. A Firenze morirono circa 80.000 persone. Questo evento traumatico è lo scenario che motiva la «brigata» a fuggire dalla città e a raccontare storie: il narrare diventa atto di resistenza alla morte e affermazione della vita.</p>
+    </div>
+    <p>Il <em>Decameron</em> si colloca al crocevia tra Medioevo e Umanesimo: conserva elementi medievali (la cornice, il tema della Fortuna) ma anticipa la visione moderna dell'uomo come artefice del proprio destino mediante l'<strong>ingegno</strong>.</p>
+  </div>
+</section>
+
+<!-- ══════════════ STRUTTURA ══════════════ -->
+<section id="struttura" class="section">
+  <div class="card">
+    <h2 class="section-title">La Struttura dell'Opera</h2>
+    <p>Il <em>Decameron</em> è costruito secondo uno schema rigoroso e simmetrico: una <strong>cornice narrativa</strong> (la «brigata» di dieci giovani rifugiatisi fuori Firenze per sfuggire alla peste) contiene <strong>100 novelle</strong> distribuite in 10 giornate.</p>
+    <div class="divider">◆ ◆ ◆</div>
+    <p>Ogni giornata è presieduta da un <em>re</em> o una <em>regina</em> che stabilisce il tema delle novelle. Solo la prima giornata e la nona sono libere: i narratori possono scegliere liberamente l'argomento.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">La Brigata dei Dieci Narratori</h2>
+    <p><strong>Tre uomini:</strong> Panfilo, Filostrato, Dioneo &nbsp;|&nbsp; <strong>Sette donne:</strong> Pampinea, Fiammetta, Filomena, Emilia, Lauretta, Neifile, Elissa</p>
+    <p>Dioneo gode di un privilegio speciale: può sempre raccontare l'ultima novella della giornata, svincolato dal tema comune. Spesso le sue novelle sono le più audaci e comiche.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">I Temi delle Dieci Giornate</h2>
+    <div class="struct-grid">
+      <span class="day-label">I Giornata</span>
+      <span class="day-theme">Tema libero (critica della società, del clero, degli uomini di potere)</span>
+      <span class="day-label">II Giornata</span>
+      <span class="day-theme">Chi, dopo varie peripezie, giunge a un lieto fine inatteso</span>
+      <span class="day-label">III Giornata</span>
+      <span class="day-theme">Chi con industria (ingegno) acquista cosa molto desiderata</span>
+      <span class="day-label">IV Giornata</span>
+      <span class="day-theme">Chi ha avuto lieto fine in amore, ma con esito tragico</span>
+      <span class="day-label">V Giornata</span>
+      <span class="day-theme">Avventure d'amore che, dopo traversie, hanno lieto fine</span>
+      <span class="day-label">VI Giornata</span>
+      <span class="day-theme">Chi, con pronta risposta, para una perdita o evita un pericolo</span>
+      <span class="day-label">VII Giornata</span>
+      <span class="day-theme">Beffe che le donne fanno ai propri mariti per amore</span>
+      <span class="day-label">VIII Giornata</span>
+      <span class="day-theme">Beffe reciproche tra uomini e donne</span>
+      <span class="day-label">IX Giornata</span>
+      <span class="day-theme">Tema libero</span>
+      <span class="day-label">X Giornata</span>
+      <span class="day-theme">Magnificenza e liberalità in amore e in ogni altra cosa</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">La Cornice</h2>
+    <p>La cornice narrativa è un dispositivo letterario ereditato dalla tradizione orientale (es. <em>Libro dei Sette Savi</em>, <em>Mille e una notte</em>). Boccaccio la rielabora in modo originale: la brigata non è astratta ma storicamente situata — Firenze 1348. Il raccontare storie ha una funzione <strong>terapeutica e civile</strong>: consente di sopravvivere alla morte e di ristabilire un ordine armonioso.</p>
+    <p>L'opera si apre con la <em>Proemio</em> (dedica alle donne innamorate) e si chiude con la <em>Conclusione dell'autore</em>, nella quale Boccaccio risponde alle critiche e rivendica la propria libertà artistica.</p>
+    <div class="info-box" style="margin-top:1rem">
+      <p>📺 <strong>Approfondimento RaiCultura:</strong> <a href="https://www.raicultura.it/raicultura/articoli/2020/10/Lorrido-cominciamento-e-lonesta-brigata-la-cornice-del-Decameron-591c4acf-7467-4ac4-8b71-e33691ab7ee3.html" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:600;text-decoration:underline;">L'orrido cominciamento e l'onesta brigata: la cornice del Decameron</a> — Un articolo di RaiCultura che analizza la funzione narrativa e simbolica della cornice, dal quadro della peste all'utopia della villa.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Le forze che animano la vita degli uomini</h2>
+    <p>Il <em>Decameron</em> è attraversato da tre grandi forze che muovono i personaggi e determinano gli esiti delle vicende: la <strong>Fortuna</strong>, forza esterna cieca e imprevedibile che distribuisce fortune e rovesci senza logica morale; la <strong>Natura</strong>, insieme degli istinti fondamentali dell'uomo — amore, desiderio, paura — che non possono essere repressi a lungo senza conseguenze; l'<strong>Ingegno</strong>, intelligenza pratica e prontezza di spirito con cui l'uomo sa orientarsi tra i capricci della Fortuna e le pressioni della Natura. Questi tre motori, intrecciati tra loro, rivelano la visione laica e moderna di Boccaccio sulla condizione umana.</p>
+    <div class="info-box" style="margin-top:1rem">
+      <p>▶ <strong>Video — Rai Cultura:</strong> <a href="https://www.youtube.com/watch?v=CG61VsRyQ3k" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:600;text-decoration:underline;">Le forze che animano la vita degli uomini nel Decameron</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ DESTINATARI ══════════════ -->
+<section id="destinatari" class="section">
+  <div class="card">
+    <h2 class="section-title">I Destinatari dell'Opera</h2>
+    <p>Nel <em>Proemio</em>, Boccaccio dedica esplicitamente l'opera alle <strong>donne innamorate</strong> (<em>«graziosissime donne»</em>), costrette a restare in casa a soffrire per amore senza possibilità di svago. Il libro è offerto come consolazione e conforto.</p>
+  </div>
+
+  <div class="dest-grid">
+    <div class="theme-card">
+      <h3>Le donne innamorate</h3>
+      <p>Destinatarie primarie del testo secondo il Proemio. Boccaccio scrive per consolare chi soffre per amore, riconoscendo alle donne una vita interiore ricca e degna di attenzione letteraria.</p>
+    </div>
+    <div class="theme-card">
+      <h3>La borghesia fiorentina</h3>
+      <p>Pubblico reale dell'opera: mercanti, artigiani, professionisti. Il <em>Decameron</em> rispecchia i valori del ceto emergente: pragmatismo, intelligenza pratica, capacità di adattamento.</p>
+    </div>
+    <div class="theme-card">
+      <h3>Il pubblico colto</h3>
+      <p>Boccaccio si rivolge anche a lettori capaci di cogliere le allusioni letterarie, le fonti latine e le citazioni dotte disseminate nel testo, a dimostrazione della sua erudizione umanistica.</p>
+    </div>
+    <div class="theme-card">
+      <h3>La brigata come pubblico interno</h3>
+      <p>I dieci giovani della cornice sono anche un pubblico fittizio modello: colti, raffinati, capaci di ridere e di apprezzare la varietà degli argomenti. Il loro <em>piacere</em> nel narrare è specchio del piacere del lettore.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem">
+    <h2 class="card-title">La questione del pubblico femminile</h2>
+    <p>La dedica alle donne è anche una scelta retorica e ideologica: affermare che le donne sono capaci di leggere, di comprendere e di trarre diletto da una narrazione complessa è già un atto di riconoscimento culturale. Boccaccio si pone come «servitore cortese» delle donne, in una posizione che mescola tradizione cortese e nuova sensibilità borghese.</p>
+    <p>Va notato che la brigata narratrice comprende sette donne e tre uomini: le donne non solo sono destinatarie, ma anche <strong>protagoniste attive del racconto</strong>.</p>
+  </div>
+</section>
+
+<!-- ══════════════ GENERE NOVELLA ══════════════ -->
+<section id="genere" class="section">
+  <div class="card">
+    <h2 class="section-title">Il Genere della Novella</h2>
+    <p>La parola <strong>novella</strong> deriva dal latino <em>nova</em> (notizia, cosa nuova). Indica un racconto breve in prosa che narra un fatto singolo, spesso sorprendente o esemplare, con un intreccio lineare e un finale significativo.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Caratteristiche del genere</h2>
+    <ul class="feature-list">
+      <li><strong>Brevità e concentrazione:</strong> la novella seleziona un episodio unitario, evitando digressioni eccessive. La tensione narrativa è alta e costante.</li>
+      <li><strong>Protagonisti individuali:</strong> i personaggi sono spesso caratterizzati da un tratto dominante (l'avaro, il furbo, l'innamorato, il galeotto).</li>
+      <li><strong>Ambientazione realistica:</strong> luoghi contemporanei e identificabili, spesso Firenze, Napoli, il Mediterraneo.</li>
+      <li><strong>Svolta narrativa (peripeteia):</strong> il racconto culmina in un colpo di scena, una beffa, un rovesciamento di fortuna.</li>
+      <li><strong>Tono polifonico:</strong> comico, tragico, ironico, moraleggiante, a seconda della materia.</li>
+      <li><strong>Funzione didattico-edificante:</strong> spesso la novella contiene un insegnamento implicito, anche quando l'immoralità viene premiata (ironia boccacciana).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Origini del genere novellistico</h2>
+    <p>Le radici della novella sono molteplici. Boccaccio attinge a:</p>
+    <ul class="styled">
+      <li>La tradizione delle <em>fabliaux</em> francesi (storie brevi comiche e spesso boccaccesche)</li>
+      <li>I <em>exempla</em> della predicazione medievale (storie edificanti usate nei sermoni)</li>
+      <li>La tradizione orientale del <em>Libro dei Sette Savi</em> e del <em>Panchatantra</em></li>
+      <li>La storiografia e le cronache fiorentine (es. <em>Nuova Cronica</em> di Villani)</li>
+      <li>Le <em>Metamorfosi</em> e le <em>Heroides</em> di Ovidio</li>
+      <li>Il <em>Novellino</em> (raccolta trecentesca anonima)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">L'innovazione di Boccaccio</h2>
+    <p>Prima del <em>Decameron</em>, la novella non aveva ancora ricevuto una sistemazione letteraria organica. Boccaccio <strong>eleva il genere</strong> a dignità artistica pari all'epica e alla lirica, utilizzando:</p>
+    <ul class="styled">
+      <li>Una prosa elegante modellata sul latino ciceroniano (periodo ampio, bilanciato)</li>
+      <li>Una struttura architettonica (cornice + 100 novelle) che trasforma la raccolta in opera unitaria</li>
+      <li>Un pluralismo di toni e registri che rispecchia la complessità del reale</li>
+      <li>Una riflessione metaletteraria sulla natura del racconto stesso</li>
+    </ul>
+    <div class="info-box" style="margin-top:1rem">
+      <p>Il <em>Decameron</em> sarà modello imprescindibile per tutta la narrativa europea: da Chaucer (<em>Canterbury Tales</em>) a Margherita di Navarra (<em>Heptaméron</em>), da Cervantes a Shakespeare.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ TEMI CHIAVE ══════════════ -->
+<section id="temi" class="section">
+  <div class="card">
+    <h2 class="section-title">Temi Chiave</h2>
+    <p>Il <em>Decameron</em> è attraversato da alcune grandi tematiche che costituiscono il cuore della visione del mondo di Boccaccio, profondamente ancorata al presente terreno.</p>
+  </div>
+
+  <div class="theme-grid">
+    <div class="theme-card">
+      <h3>🏹 Amore</h3>
+      <p>Forza irresistibile e totalizzante, spesso in conflitto con le convenzioni sociali e morali. L'amore può essere tragico (IV giornata) o gioioso, ma è sempre motore dell'azione.</p>
+      <p class="theme-ref">Rif: IV,1 (Tancredi e Ghismunda); V,1 (Cimone); IV,9 (il cuore mangiato)</p>
+    </div>
+    <div class="theme-card">
+      <h3>🎲 Fortuna</h3>
+      <p>Forza cieca e imprevedibile che governa le vicende umane. Il saggio la secondi o la contrasti mediante l'ingegno. La Fortuna favorisce gli audaci.</p>
+      <p class="theme-ref">Rif: II,4 (Landolfo Rufolo); II,5 (Andreuccio da Perugia); II,9</p>
+    </div>
+    <div class="theme-card">
+      <h3>🧠 Ingegno</h3>
+      <p>L'intelligenza pratica, la prontezza di spirito, la capacità di trovare soluzioni creative sono valori supremi. Chi usa l'ingegno trionfa, anche se parte svantaggiato.</p>
+      <p class="theme-ref">Rif: VI,1 (madonna Oretta); III,1 (Masetto da Lamporecchio); VI,10 (frate Cipolla)</p>
+    </div>
+    <div class="theme-card">
+      <h3>😂 Beffa e Comico</h3>
+      <p>La beffa — l'inganno ben congegnato a danno di uno stolto o di un avaro — è una delle forme narrative più diffuse. Il riso ha funzione liberatoria e moralizzante.</p>
+      <p class="theme-ref">Rif: VIII,3 (Calandrino e l'elitropia); VIII,9 (il maestro Simone); VII,9</p>
+    </div>
+    <div class="theme-card">
+      <h3>✝️ Critica alla Chiesa</h3>
+      <p>Il clero corrotto, ipocrita e ignorante è bersaglio costante della satira boccacciana. La fede autentica è rispettata, ma le istituzioni ecclesiastiche vengono denunciate.</p>
+      <p class="theme-ref">Rif: I,1 (ser Ciappelletto); I,2 (l'ebreo Abramo); VI,10 (frate Cipolla)</p>
+    </div>
+    <div class="theme-card">
+      <h3>🌹 Nobiltà d'animo</h3>
+      <p>Contro la concezione medievale, Boccaccio afferma che la vera nobiltà non è ereditaria ma si acquisisce con le virtù: intelligenza, generosità, magnanimità.</p>
+      <p class="theme-ref">Rif: X,10 (Griselda); X,5 (il re di Cipro); IV,1 (Ghismunda)</p>
+    </div>
+    <div class="theme-card">
+      <h3>👩 La donna</h3>
+      <p>Le donne del <em>Decameron</em> sono intelligenti, desiderose, capaci di amare e di agire. Boccaccio supera la misoginia medievale presentando figure femminili autonome e vive.</p>
+      <p class="theme-ref">Rif: II,9 (Zinevra); IV,1 (Ghismunda); VII,4 (Tofano e la moglie)</p>
+    </div>
+    <div class="theme-card">
+      <h3>💰 Mercatura e denaro</h3>
+      <p>Il mondo borghese del commercio è al centro di molte novelle. Il denaro può essere strumento di emancipazione o causa di corruzione, ma è sempre presente come forza della modernità.</p>
+      <p class="theme-ref">Rif: II,4 (Landolfo Rufolo); VIII,10 (la fiorentina beffa il mercante); X,3</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.25rem">
+    <h2 class="card-title">I tre motori dell'azione nel Decameron</h2>
+    <p>La critica individua tradizionalmente tre grandi forze che muovono i personaggi del <em>Decameron</em>: <strong>Fortuna, Natura e Ingegno</strong>. La Fortuna è esterna e imprevedibile; la Natura rappresenta gli istinti — soprattutto l'amore — che non possono essere repressi; l'Ingegno è la capacità umana di orientarsi tra le forze del destino. Boccaccio celebra chi sa fare di tutte e tre un uso intelligente e consapevole.</p>
+  </div>
+</section>
+
+<!-- ══════════════ 10 NOVELLE ══════════════ -->
+<section id="novelle" class="section">
+  <div class="card">
+    <h2 class="section-title">Le 10 Novelle più Significative</h2>
+    <p>Seleziona una novella per leggerne trama, personaggi e analisi tematica.</p>
+  </div>
+
+  <div class="novella-tabs" id="novellaTabs"></div>
+  <div id="novellaContents"></div>
+</section>
+
+<!-- ══════════════ LINGUA E STILE ══════════════ -->
+<section id="lingua" class="section">
+  <div class="card">
+    <h2 class="section-title">La Lingua e lo Stile</h2>
+    <p>Il <em>Decameron</em> rappresenta il vertice assoluto della prosa italiana medievale e il testo fondativo dello stile narrativo in volgare. Boccaccio elabora un modello linguistico e stilistico di straordinaria raffinatezza, che avrà un'influenza duratura su tutta la letteratura italiana ed europea.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Il Volgare letterario: il fiorentino di Boccaccio</h2>
+    <p>Boccaccio scrive in volgare fiorentino, ma non nel fiorentino popolare parlato per strada: costruisce un volgare <strong>letterario e raffinato</strong>, modellato sulla latinità classica, capace di sostenere registri stilistici diversi — dal comico al tragico, dall'ironico al sublime — senza mai perdere coerenza ed eleganza.</p>
+    <p>A differenza di Dante, che usa il volgare per esigenze teologiche e filosofiche, e di Petrarca, che lo usa per la lirica amorosa, Boccaccio lo impiega per la <strong>prosa narrativa</strong>: un'operazione che nessuno aveva ancora condotto con questa ampiezza e consapevolezza. Il risultato sarà canonizzato da Pietro Bembo nel Cinquecento come modello insuperabile per la prosa italiana.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Il periodo ampio: la sintassi latineggiante</h2>
+    <p>Il tratto stilistico più riconoscibile della prosa boccacciana è il <strong>periodo ampio e articolato</strong>, strutturato secondo i modelli della prosa latina ciceroniana. Boccaccio costruisce frasi lunghe, con numerose subordinate disposte in ordine gerarchico, che avanzano per accumulo e bilanciamento:</p>
+    <div class="info-box">
+      <p><em>«Era adunque, come noi possiamo ancora manifestamente vedere, Firenze nostra città nobilissima sopra l'altre italiane, dalla mortifera pestilenza pervenuta nelle parti d'Oriente […] crudelissimamente visitata.»</em></p>
+      <p style="margin-top:0.5rem;font-size:0.9rem;">Il verbo principale («visitata») arriva quasi alla fine, dopo una lunga serie di subordinate e incisi che sospendono la tensione. È la struttura tipica del <em>periodare</em> boccacciano.</p>
+    </div>
+    <p>Questo periodare non è decorativo: risponde a una precisa poetica. L'ampiezza del periodo rispecchia la complessità del reale, la molteplicità dei punti di vista, la ricchezza del mondo che Boccaccio vuole rappresentare.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">La pluralità dei registri stilistici</h2>
+    <p>Una delle caratteristiche più straordinarie del <em>Decameron</em> è la sua <strong>polifonia stilistica</strong>: Boccaccio non ha un solo stile, ma tanti quanti sono i toni della realtà che racconta.</p>
+    <div class="theme-grid" style="margin-top:1rem">
+      <div class="theme-card">
+        <h3>Registro tragico-sublime</h3>
+        <p>Nelle novelle drammatiche (IV,1; X,10) la prosa si fa solenne, i periodi si allungano, le immagini si caricano di intensità emotiva. Il discorso di Ghismunda al padre è un modello di oratoria in volgare.</p>
+      </div>
+      <div class="theme-card">
+        <h3>Registro comico-realistico</h3>
+        <p>Nelle novelle della beffa (VIII,3; VI,4) il ritmo si accelera, il lessico si abbassa, il dialogo diventa vivace e immediato. La lingua è quella della bottega e della strada, non della cancelleria.</p>
+      </div>
+      <div class="theme-card">
+        <h3>Registro lirico-sentimentale</h3>
+        <p>Nelle novelle d'amore (IV,5; V,9) la prosa si avvicina alla poesia: immagini delicate, ritmo cadenzato, uso sapiente delle figure retoriche classiche (anafora, chiasmo, similitudine).</p>
+      </div>
+      <div class="theme-card">
+        <h3>Registro parodico-satirico</h3>
+        <p>Nelle novelle anticlericali (I,1; VI,10) Boccaccio usa il registro alto per smontarlo dall'interno: la confessione di Ciappelletto e il sermone di frate Cipolla sono parodie brillanti del linguaggio ecclesiastico.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Figure retoriche principali</h2>
+    <ul class="feature-list">
+      <li><strong>Amplificatio:</strong> accumulazione di dettagli, sinonimi, esempi per aumentare l'intensità espressiva. Tipica nei discorsi dei personaggi nobili e nei momenti emotivamente carichi.</li>
+      <li><strong>Anafora e parallelismo:</strong> ripetizione di strutture sintattiche per creare ritmo e solennità. «E così come voi vedete ch'io son nobile, così son nobile i miei costumi…»</li>
+      <li><strong>Chiasmo:</strong> inversione simmetrica degli elementi di due proposizioni, tipica della prosa latina e ripresa da Boccaccio per bilanciare il periodo.</li>
+      <li><strong>Eufemismo e perifrasi:</strong> nelle novelle licenziose Boccaccio evita la volgarità esplicita usando perifrasi eleganti e allusioni velate, giocando con la doppia lettura del testo.</li>
+      <li><strong>Similitudine e metafora:</strong> le immagini boccacciane sono spesso tratte dal mondo naturale, commerciale o quotidiano, coerenti con la visione realistica dell'opera.</li>
+      <li><strong>Discorso diretto e indiretto libero:</strong> Boccaccio alterna abilmente la voce del narratore con quella dei personaggi, creando effetti di drammaticità e di ironia.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Il narratore e la voce autoriale</h2>
+    <p>Il <em>Decameron</em> ha una struttura narrativa a tre livelli: l'<strong>autore reale</strong> (Boccaccio), il <strong>narratore-autore</strong> che scrive il Proemio e la Conclusione, e i <strong>dieci narratori della brigata</strong> che raccontano le novelle. Questa moltiplicazione delle voci permette a Boccaccio di dissimulare il proprio punto di vista, attribuire le novelle più scabrose ai personaggi interni e rispondere alle critiche dicendo «non sono io a parlare, ma i miei personaggi».</p>
+    <p>L'ironia boccacciana nasce spesso da questo scarto tra la voce del narratore interno (che finge di elogiare, condannare, meravigliarsi) e il punto di vista implicito dell'autore reale, che il lettore attento sa riconoscere. È uno dei meccanismi narrativi più sofisticati della letteratura medievale.</p>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Il modello per la prosa italiana</h2>
+    <p>Nel Cinquecento, Pietro Bembo nelle <em>Prose della volgar lingua</em> (1525) canonizzò Boccaccio come il modello assoluto per la prosa italiana, così come Petrarca lo era per la lirica. Questa scelta normativa ebbe conseguenze enormi: la prosa degli scrittori italiani per secoli si misurò — imitandola o contestandola — con la sintassi, il lessico e le strutture ritmiche del <em>Decameron</em>.</p>
+    <div class="info-box" style="margin-top:1rem">
+      <p>Machiavelli, Ariosto, Bandello, Firenzuola: tutti i grandi prosatori cinquecenteschi hanno imparato leggendo Boccaccio. La lingua del <em>Decameron</em> non è solo letteratura: è la matrice della prosa italiana moderna.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ ITALIANO MODERNO ══════════════ -->
+<section id="italiano" class="section">
+  <div class="card">
+    <h2 class="section-title">Il Decameron in Italiano Moderno</h2>
+    <p>La prosa di Boccaccio è scritta in volgare fiorentino trecentesco: elegante, latineggiante, ricca di costruzioni sintattiche complesse che possono rendere difficile la lettura diretta. Leggere il testo in traduzione moderna è un primo passo indispensabile per avvicinarsi alle storie, prima di affrontare l'originale.</p>
+    <div class="info-box" style="margin-top:1rem">
+      <p>📖 <strong>Risorsa online:</strong> <a href="https://cmathilde.altervista.org/Decameron/Prima/Prima.htm" target="_blank" rel="noopener" style="color:var(--crimson);font-weight:600;text-decoration:underline;">Decameron in italiano moderno — cmathilde.altervista.org</a> — Il testo integrale delle novelle del Decameron in versione modernizzata, accessibile gratuitamente. Utile per la comprensione delle trame prima di affrontare l'originale trecentesco.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Perché leggere anche l'originale trecentesco?</h2>
+    <p>La traduzione moderna è uno strumento prezioso, ma il testo originale di Boccaccio contiene una ricchezza che nessuna traduzione può restituire completamente. Leggere almeno alcuni passi nell'originale permette di cogliere:</p>
+    <ul class="feature-list">
+      <li><strong>Il ritmo del periodo:</strong> la lunga frase boccacciana ha una musicalità propria, con pause e riprese che la traduzione appiattisce inevitabilmente.</li>
+      <li><strong>La precisione lessicale:</strong> Boccaccio sceglie ogni parola con cura; molti termini trecenteschi hanno sfumature che i sinonimi moderni non coprono del tutto.</li>
+      <li><strong>L'ironia e il doppio senso:</strong> spesso affidata a costruzioni sintattiche ambigue o a parole con doppio valore, l'ironia boccacciana si coglie meglio nell'originale.</li>
+      <li><strong>Il piacere estetico:</strong> la prosa del Decameron è letteratura, non solo racconto. Leggerla nell'originale è un'esperienza estetica oltre che filologica.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">Esempi a confronto: originale e italiano moderno</h2>
+    <p>Di seguito alcuni passi celebri delle novelle studiate, con l'originale trecentesco e una resa in italiano moderno, per illustrare le differenze stilistiche.</p>
+
+    <div class="novella-section-label" style="margin-top:1.25rem">📜 I,1 — Ser Ciappelletto: l'incipit della confessione</div>
+    <div class="confronto-grid">
+      <div class="confronto-box orig">
+        <div class="confronto-label">Originale trecentesco</div>
+        <p>«Figliuol mio, senza che tu ti confessi d'altro, io ho tanta speranza di Dio che egli farà misericordia all'anima tua, però che tu con tanta umiltà sei venuto a confessarti.»</p>
+      </div>
+      <div class="confronto-box mod">
+        <div class="confronto-label">Italiano moderno</div>
+        <p>«Figliolo mio, anche senza che tu ti confessi d'altro, ho così tanta fiducia in Dio che Egli avrà misericordia della tua anima, dal momento che sei venuto a confessarti con tanta umiltà.»</p>
+      </div>
+    </div>
+
+    <div class="novella-section-label" style="margin-top:1.25rem">📜 IV,1 — Ghismunda: la difesa dell'amore</div>
+    <div class="confronto-grid">
+      <div class="confronto-box orig">
+        <div class="confronto-label">Originale trecentesco</div>
+        <p>«La carne è nobile, quantunque tu voglia dire, e chi la nobiltà d'animo non conosce, altro non può stimare che quella della carne.»</p>
+      </div>
+      <div class="confronto-box mod">
+        <div class="confronto-label">Italiano moderno</div>
+        <p>«La carne è nobile, qualunque cosa tu voglia dire, e chi non riconosce la nobiltà d'animo non può stimare altro che quella della stirpe.»</p>
+      </div>
+    </div>
+
+    <div class="novella-section-label" style="margin-top:1.25rem">📜 V,9 — Federigo: il sacrificio del falcone</div>
+    <div class="confronto-grid">
+      <div class="confronto-box orig">
+        <div class="confronto-label">Originale trecentesco</div>
+        <p>«Federigo, udendo quello che la donna domandava e sentendo che servir non le poteva, per ciò che dato l'aveva a mangiare, cominciò a piagnere avanti che alcuna parola rispondere potesse.»</p>
+      </div>
+      <div class="confronto-box mod">
+        <div class="confronto-label">Italiano moderno</div>
+        <p>«Federigo, avendo udito la richiesta della donna e rendendosi conto che non poteva accontentarla perché il falcone glielo aveva già dato da mangiare, cominciò a piangere prima ancora di riuscire a rispondere.»</p>
+      </div>
+    </div>
+
+    <div class="novella-section-label" style="margin-top:1.25rem">📜 VI,10 — Frate Cipolla: l'esordio del sermone</div>
+    <div class="confronto-grid">
+      <div class="confronto-box orig">
+        <div class="confronto-label">Originale trecentesco</div>
+        <p>«Voi dovete sapere che, essendo io ancora piccolo fanciullo, fui mandato dal mio superiore in quelle parti dove il sole apparisce, con espresso commandamento che io cercassi le indulgenze di Pordonone.»</p>
+      </div>
+      <div class="confronto-box mod">
+        <div class="confronto-label">Italiano moderno</div>
+        <p>«Dovete sapere che, quando ero ancora un bambino, fui mandato dal mio superiore nelle terre dove sorge il sole, con l'esplicito incarico di raccogliere le indulgenze di Pordenone.»</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════ GLOSSARIO ══════════════ -->
+<section id="glossario" class="section">
+  <div class="card">
+    <h2 class="section-title">Glossario</h2>
+    <p>Termini tecnici, concetti letterari e parole chiave del <em>Decameron</em>.</p>
+  </div>
+  <div class="glossary-grid" id="glossaryGrid"></div>
+</section>
+
+<!-- ══════════════ QUIZ ══════════════ -->
+<section id="quiz" class="section">
+  <div class="card" style="margin-bottom:1.5rem">
+    <h2 class="section-title">Quiz sul Decameron</h2>
+    <p>40 domande a scelta multipla per verificare la tua conoscenza dell'opera.</p>
+  </div>
+  <div class="quiz-container">
+    <div class="quiz-progress" id="quizProgress">Domanda 1 di 40</div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizFill" style="width:2.5%"></div></div>
+    <div id="quizCard" class="quiz-question"></div>
+    <div class="quiz-nav" id="quizNav">
+      <button class="btn" id="btnPrev" onclick="quizNav(-1)" disabled>← Precedente</button>
+      <span id="quizScore" style="font-family:'Cinzel',serif;font-size:0.85rem;color:var(--brown-light)"></span>
+      <button class="btn btn-primary" id="btnNext" onclick="quizNav(1)">Successiva →</button>
+    </div>
+    <div id="quizFinalScore" class="card quiz-score">
+      <span class="score-number" id="finalNum"></span>
+      <div class="score-label">punti su 40</div>
+      <p id="finalMsg"></p>
+      <button class="btn btn-primary" onclick="restartQuiz()" style="margin-top:1rem">Ricomincia il quiz</button>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>✦ Decameron — Giovanni Boccaccio · Guida didattica per il Liceo ✦</footer>
+
+<script>
+// ── NAV ──
+function initNav() {
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const target = this.getAttribute('data-section');
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      this.classList.add('active');
+      const sec = document.getElementById(target);
+      if (sec) sec.classList.add('active');
+    });
+  });
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initNav);
+} else {
+  initNav();
+}
+
+// ── NOVELLE DATA ──
+const novelle = [
+  {
+    tab: "I,1 · Ciappelletto",
+    giornata: "I Giornata",
+    num: "Novella 1",
+    title: "Ser Ciappelletto da Prato",
+    trama: `Ser Ciappelletto è il peggior uomo che sia mai vissuto: falso, lussurioso, bestemmiatore, omicida. Mandato in Francia a riscuotere debiti per i fratelli Bardi, si ammala gravemente. I mercanti che lo ospitano temono di non trovare un sacerdote disposto a confessarlo. Ser Ciappelletto, invece, convoca un frate e gli fa una confessione inverosimile: si finge sant'uomo, affranto per piccoli peccati veniali immaginari. Il frate, convinto di avere davanti un santo, concede l'assoluzione e diffonde la voce. Alla morte di Ciappelletto, il popolo lo venera come santo. Boccaccio ironicamente chiude osservando che Dio forse lo ha accolto in paradiso.`,
+    personaggi: "Ser Ciappelletto (il protagonista perverso), il frate ingenuo, i fratelli Bardi (mercanti fiorentini).",
+    temi: [
+      { titolo: "Ipocrisia religiosa e critica alla credulità", testo: "La novella è una feroce satira delle istituzioni ecclesiastiche. Ciappelletto trasforma la confessione — sacramento sacro — in uno spettacolo di finzione. Il frate non riesce a distinguere il bene dal male perché è pronto a credere a ciò che vuole sentire. La venerazione popolare che segue la morte di Ciappelletto rivela come la fede del volgo si fondi sull'apparenza e sul racconto, non sulla verità." },
+      { titolo: "Relativismo morale e ironia boccacciana", testo: "Boccaccio chiude con un'osservazione ambigua: forse Dio, nella sua misericordia, ha accolto in paradiso anche Ciappelletto. Questa chiusura non è blasfemia, ma ironia profonda: il narratore non giudica, lascia aperta la domanda sul confine tra santità e impostura. È una delle prime manifestazioni del relativismo morale moderno in letteratura." },
+      { titolo: "L'ingegno come strumento di sopravvivenza", testo: "Ciappelletto non ha virtù morali, ma possiede un'intelligenza pratica straordinaria. Sa leggere il suo interlocutore, costruire una narrativa credibile, modulare la voce e i dettagli. L'ingegno, in Boccaccio, è neutro: può servire il bene o il male. Qui serve l'autoconservazione e, involontariamente, produce un «miracolo» sociale." },
+      { titolo: "Posizione programmatica nell'opera", testo: "Aprire il Decameron con la novella di Ciappelletto è una scelta deliberata. Boccaccio dichiara subito che l'opera non avrà confini morali rigidi, che il male può produrre il bene, che la realtà è ambigua e irriducibile agli schemi medievali. È il manifesto di un nuovo sguardo sul mondo." }
+    ]
+  },
+  {
+    tab: "II,5 · Andreuccio",
+    giornata: "II Giornata",
+    num: "Novella 5",
+    title: "Andreuccio da Perugia",
+    trama: `Andreuccio, giovane mercante di cavalli ingenuo, arriva a Napoli con 500 fiorini. Una donna di malaffare lo attira in casa fingendosi sua sorella. Andreuccio, creduto il raggiro, cade nel pozzo di una latrina di notte. Poi viene coinvolto in un furto sacrilego in un sepolcro per trovare un rubino sul cadavere di un arcivescovo. I suoi complici lo rinchiudono nel sepolcro. Per uscire, Andreuccio afferra la gamba del cadavere in putrefazione, terrorizzando i sacerdoti che aprono la tomba. Alla fine, riesce a impossessarsi del rubino e torna a Perugia: nessun cavallo comprato, ma arricchito dall'esperienza.`,
+    personaggi: "Andreuccio da Perugia (il protagonista trasformato), la «sorella» (cortigiana astuta), i ladri di tombe.",
+    temi: [
+      { titolo: "La Fortuna: capricciosa ma non cieca", testo: "Andreuccio è il prototipo del personaggio della II giornata: dopo una serie di disavventure causate dalla propria ingenuità, giunge a un esito inaspettatamente favorevole. La Fortuna non premia chi è virtuoso, ma chi sa resistere e adattarsi. Il rubino finale non è guadagnato con onestà, ma con la tenacia di chi non si arrende." },
+      { titolo: "Iniziazione e formazione del protagonista", testo: "La novella ha la struttura di un romanzo di formazione in miniatura. Andreuccio parte ingenuo e credulone, viene ingannato, umiliato (la caduta nella latrina è un'immagine fortemente simbolica di degradazione), poi costretto a confrontarsi con la morte (il sepolcro). Alla fine torna arricchito non solo di un rubino, ma di esperienza del mondo." },
+      { titolo: "Realismo urbano: Napoli come teatro del mondo", testo: "Napoli è descritta con precisione topografica e antropologica: i vicoli notturni, i ladri di tombe, le cortigiane. È uno dei primi ritratti realistici di una città come spazio sociale complesso, popolato da figure ai margini della legalità. Boccaccio guarda il mondo con occhio laico e curioso, senza condannare né idealizzare." },
+      { titolo: "Sacro e profano: il furto sacrilego", testo: "La scena nel sepolcro dell'arcivescovo è grottesca e dissacrante. Il cadavere del prelato viene derubato senza rispetto. La mano che afferra la gamba del morto per sfuggire ai complici è un'immagine potentissima: Andreuccio usa letteralmente la morte come strumento di salvezza. La sacralità religiosa viene rovesciata in farsa, in coerenza con il tono anticlericale dell'opera." }
+    ]
+  },
+  {
+    tab: "IV,1 · Ghismunda",
+    giornata: "IV Giornata",
+    num: "Novella 1",
+    title: "Tancredi e Ghismunda",
+    trama: `Ghismunda, figlia del principe Tancredi di Salerno, vedova e innamorata, prende segretamente come amante Guiscardo, un giovane di bassa condizione ma nobile d'animo. Il padre li scopre, fa catturare Guiscardo e invia alla figlia il cuore dell'amante in una coppa d'oro. Ghismunda pronuncia un'orazione sublime sulla nobiltà d'animo — che non deriva dal sangue ma dalla virtù — poi scioglie nel vino un veleno preparato con erbe e si uccide bevendo dalla coppa. Tancredi, disperato per il doppio lutto, concede ai due amanti una sepoltura comune.`,
+    personaggi: "Ghismunda (figura tragica e nobile), Guiscardo (il giovane amante), Tancredi (il padre possessivo).",
+    temi: [
+      { titolo: "Nobiltà d'animo contro nobiltà di sangue", testo: "Il discorso di Ghismunda al padre è uno dei testi più alti del Decameron sul piano ideologico. La donna argomenta con rigore filosofico che la nobiltà non è un privilegio ereditario ma una qualità dell'anima conquistata con le virtù. Guiscardo, pur di umili origini, è nobile perché tale si è fatto. Questa tesi anticipa il pensiero umanistico e sfida apertamente la gerarchia feudale medievale." },
+      { titolo: "Autonomia femminile e autodeterminazione", testo: "Ghismunda non è una vittima passiva. Sceglie il suo amante, difende la sua scelta davanti al padre con argomenti razionali, e infine decide liberamente la propria morte. Il veleno preparato con le sue mani è un atto di sovranità assoluta sul proprio corpo e destino. Boccaccio crea qui una figura femminile di straordinaria modernità, lontana dagli stereotipi della donna-oggetto medievale." },
+      { titolo: "Eros e Thanatos: amore e morte intrecciati", testo: "La coppa d'oro con il cuore di Guiscardo è l'oggetto simbolico più intenso della novella. Ghismunda la bacia, ci versa il veleno, la beve: l'amplesso impossibile con il corpo dell'amato si compie nell'atto del morire. Amore e morte si fondono in un'unica immagine potentissima, che richiama la tradizione cortese del «fin'amor» e anticipa certi temi romantici." },
+      { titolo: "La tragedia come forma morale", testo: "Questa novella apre la IV giornata dedicata agli amori infelici e costituisce la novella-manifesto del registro tragico nel Decameron. A differenza delle novelle comiche, qui non c'è lieto fine né redenzione. La tragedia nasce dallo scontro tra la legge naturale dell'amore (Natura) e la legge sociale del padre (convenzione). Boccaccio non giudica: presenta entrambe le ragioni e lascia al lettore la riflessione." }
+    ]
+  },
+  {
+    tab: "IV,5 · Lisabetta",
+    giornata: "IV Giornata",
+    num: "Novella 5",
+    title: "Lisabetta da Messina",
+    trama: `Lisabetta, giovane messinese di famiglia borghese, ama Lorenzo, un garzone alle dipendenze dei suoi tre fratelli. I fratelli, scoperta la relazione, uccidono Lorenzo e ne nascondono il corpo in un bosco. Lorenzo appare in sogno a Lisabetta e le rivela dove si trova la sua salma. La ragazza va di nascosto nel bosco, dissotterra il corpo, recide la testa dell'amato e la porta a casa. La nasconde in un vaso di basilico, innaffiandolo ogni giorno con le sue lacrime. I fratelli, insospettiti dalla sua continua afflizione, le sottraggono il vaso. Lisabetta non regge al dolore e muore. La vicenda diventa una ballata popolare a Messina.`,
+    personaggi: "Lisabetta (la protagonista, figura di dolore assoluto), Lorenzo (il garzone amante), i tre fratelli (la famiglia oppressiva).",
+    temi: [
+      { titolo: "L'amore come devozione assoluta e rito funebre", testo: "Il vaso di basilico è il simbolo più potente della novella: Lisabetta trasferisce tutto il suo amore nel rito quotidiano dell'innaffiare la testa dell'amato. Il lutto diventa culto, la perdita si trasforma in un gesto ripetuto che tiene in vita il ricordo. È una delle immagini più suggestive di tutto il Decameron, che unisce amore, morte, ritualità e follia dolcissima." },
+      { titolo: "Conflitto tra amore e ordine sociale-familiare", testo: "I tre fratelli rappresentano la logica del controllo familiare borghese: Lorenzo è un subalterno, un garzone, e la relazione con Lisabetta minaccia l'onore e l'interesse della famiglia. Il loro crimine non viene punito nell'economia narrativa — è Lisabetta a morire, non loro. Boccaccio non consola: la logica del potere familiare soffoca l'amore senza riscatto." },
+      { titolo: "Il sogno come comunicazione tra i vivi e i morti", testo: "Lorenzo che appare in sogno a Lisabetta per rivelarle il luogo della sepoltura è un elemento che richiama la tradizione folklorica e la letteratura cortese. Il sogno è il solo spazio in cui i due amanti possono ancora comunicare. Boccaccio usa questo topos con grande efficacia emotiva, senza ricorrere al soprannaturale esplicito ma lasciando aperta l'ambiguità tra visione e realtà." },
+      { titolo: "Origine popolare e poetica della novella", testo: "Boccaccio dichiara di aver ricavato la storia da una ballata popolare siciliana ancora cantata ai suoi tempi. Questa dichiarazione è significativa: la novella si radica nella cultura orale e nella memoria collettiva. Il finale — la vicenda diventa canzone — chiude il cerchio: dalla ballata alla novella, dalla novella alla ballata. L'arte conserva ciò che la vita distrugge." }
+    ]
+  },
+  {
+    tab: "II,4 · Landolfo",
+    giornata: "II Giornata",
+    num: "Novella 4",
+    title: "Landolfo Rufolo",
+    trama: `Landolfo Rufolo è un ricco mercante di Ravello che, volendo raddoppiare il suo già cospicuo patrimonio, si avventura nel commercio nel Mediterraneo orientale. Acquista una nave carica di merci e si dirige verso Cipro, dove però trova il mercato già saturo di prodotti identici ai suoi. Ridotto quasi in miseria, decide di darsi alla pirateria e acquista un legno armato. Per qualche tempo si arricchisce depredando le navi turche. Ma poi viene catturato dai Genovesi, che affondano la sua nave. Landolfo si salva aggrappandosi a una cassa galleggiante. Dopo giorni in balia delle onde, viene tratto in salvo da una donna di Corfù. Apre la cassa e la trova piena di rubini e pietre preziose di straordinario valore: torna a Ravello ricchissimo, e non si avventura mai più in commerci rischiosi.`,
+    personaggi: "Landolfo Rufolo (il mercante avventuroso), la donna di Corfù (la salvatrice), i marinai genovesi (causa della rovina).",
+    temi: [
+      { titolo: "La Fortuna: capricciosa, rovesciante, infine generosa", testo: "Landolfo è il personaggio-simbolo della II giornata: nessuno come lui illustra meglio il tema delle «peripezie che portano a lieto fine inatteso». La sua parabola è un vero e proprio ciclo della Fortuna: ricchezza → rovina → pirateria → nuova rovina → salvezza provvidenziale. La cassa di rubini non è una ricompensa morale — Landolfo non è diventato migliore — ma il gesto arbitrario e beffardo di una Fortuna che dà e toglie senza logica." },
+      { titolo: "L'avidità come causa della rovina", testo: "La novella si apre con una sentenza implicita: Landolfo non si accontenta di ciò che ha, vuole di più. Questa hybris mercantile è la molla che mette in moto la catena di disastri. Boccaccio non è moralista esplicito, ma la struttura narrativa dice tutto: chi vuole troppo rischia tutto. Il finale felice non cancella la lezione: Landolfo torna ricco ma «non si avventura mai più» — ha imparato il limite." },
+      { titolo: "Il mare come spazio della Fortuna", testo: "Il Mediterraneo boccacciano è lo spazio per eccellenza dell'imprevedibile: tempeste, pirati, naufraghi, navi affondate. Non è lo spazio epico dell'eroe omerico né quello mistico del pellegrino cristiano, ma lo spazio laico e commerciale del mercante trecentesco, dove la Fortuna regna sovrana e l'unico strumento di sopravvivenza è la resistenza fisica e psicologica. La cassa galleggiante è un'immagine perfetta: ci si aggrappa a ciò che capita." },
+      { titolo: "Il tema della pirateria e la morale sospesa", testo: "Landolfo diventa pirata senza che Boccaccio batta ciglio. La trasgressione morale — rapinare navi turche — non viene condannata né giustificata: è semplicemente una scelta pragmatica di sopravvivenza. Questo neutralismo morale è tipico dello sguardo boccacciano sul mondo: l'autore non giudica i comportamenti ma li osserva, li racconta, e lascia che siano le conseguenze narrative a costruire il senso." }
+    ]
+  },
+  {
+    tab: "V,9 · Federigo",
+    giornata: "V Giornata",
+    num: "Novella 9",
+    title: "Federigo degli Alberighi",
+    trama: `Federigo degli Alberighi, nobile fiorentino, ama da anni la ricca e bella Monna Giovanna senza essere ricambiato. Per farle bella figura, dilapida l'intero patrimonio. Ridotto in povertà, vive in una piccola casa con l'unico bene rimasto: un magnifico falcone da caccia. Un giorno Monna Giovanna, ora vedova, va a trovarlo per chiedergli il falcone come ultimo desiderio del figlio gravemente malato. Federigo, non avendo altro da offrire, uccide il falcone e lo cucina per la sua ospite. Quando Monna Giovanna rivela il motivo della visita, Federigo è disperato. Ma la donna, ammirata dalla sua nobiltà d'animo, lo sposa.`,
+    personaggi: "Federigo degli Alberighi (il nobile impoverito), Monna Giovanna (la vedova amata), il figlio di lei (malato), il falcone (oggetto simbolico).",
+    temi: [
+      { titolo: "Il paradosso del dono: dare ciò che non si ha", testo: "Il cuore della novella è un paradosso narrativo perfetto: Federigo sacrifica l'unica cosa preziosa che gli resta per onorare l'ospite, ma quella cosa era esattamente ciò che l'ospite era venuta a chiedere. Il dono impossibile rivela la profondità dell'amore di Federigo: egli non calcola, non trattiene, non pensa alle conseguenze. È la generosità assoluta, e proprio questa generosità disinteressata lo rende degno di essere amato." },
+      { titolo: "La nobiltà d'animo come valore autentico", testo: "Federigo è nobile di nascita ma povero di beni. Monna Giovanna è ricca ma vedova. Il matrimonio finale non è un accordo di convenienza borghese ma un riconoscimento di valore: lei lo sceglie non per i suoi soldi (che non ha) ma per la sua virtù. I fratelli di lei protestavano in favore di un uomo più ricco — Boccaccio li mette in torto. La vera ricchezza è interiore." },
+      { titolo: "Il falcone come simbolo polivalente", testo: "Il falcone è l'oggetto più carico di significati simbolici del Decameron. È l'ultimo legame di Federigo con la sua vita aristocratica, lo strumento con cui si mantiene, il dono offerto alla donna amata e infine il cibo che la nutre. La sua morte condensa in un unico gesto tutta la poetica del sacrificio amoroso. Non a caso questa è la novella più citata della V giornata e una delle più amate della tradizione critica." },
+      { titolo: "Amore cortese rivisitato in chiave borghese", testo: "La novella dialoga con la tradizione dell'amor cortese: il cavaliere povero che serve la dama senza speranza di ricompensa. Ma Boccaccio non si limita a riprodurre il codice: lo trasforma. Federigo non è un trovatore che canta la sua pena, è un uomo concreto che cucina un falcone. La cortesia si misura in azioni, non in versi. Ed è proprio questa dimensione pratica, umana e reale che commuove Monna Giovanna e conquista il lettore." }
+    ]
+  },
+  {
+    tab: "V,8 · Nastagio",
+    giornata: "V Giornata",
+    num: "Novella 8",
+    title: "Nastagio degli Onesti",
+    trama: `Nastagio degli Onesti, nobile ravennate, è disperatamente innamorato di una fanciulla della famiglia dei Traversari che lo respinge con crudeltà. Mentre vaga in un bosco di Classe, assiste a una scena soprannaturale: un cavaliere a cavallo insegue una donna nuda, la raggiunge, la uccide, ne estrae il cuore e lo dà in pasto ai cani — il tutto si ripete ogni venerdì come punizione infernale per chi in vita fu crudele in amore. Nastagio organizza un banchetto nel bosco invitando la fanciulla e la sua famiglia. La ragazza assiste alla caccia infernale, terrorizzata, e decide di accettare Nastagio come marito. Il tema: la crudeltà in amore viene punita.`,
+    personaggi: "Nastagio degli Onesti (l'innamorato respinto), la fanciulla dei Traversari (la crudele), il cavaliere fantasma (Guido degli Anastagi), la donna inseguita.",
+    temi: [
+      { titolo: "La giustizia poetica: punizione della crudeltà in amore", testo: "La visione soprannaturale è costruita come una macchina narrativa perfetta: la donna che inseguita nel bosco è condannata a subire per l'eternità ciò che ha fatto soffrire il suo amante. Il contrappasso dantesco è esplicito — e non casuale. Boccaccio ha letto Dante, e usa la struttura della pena infernale in chiave narrativa e moralistica: chi è crudele in amore paga, in questa vita o nell'altra." },
+      { titolo: "Il soprannaturale come strumento retorico", testo: "La novella è insolita nel Decameron perché introduce elementi apertamente soprannaturali (il fantasma, la punizione eterna) in un'opera che preferisce il realismo laico. Ma l'apparizione non è fine a se stessa: Nastagio la usa razionalmente, organizzando un banchetto strategico per convincere la fanciulla. Il soprannaturale diventa strumento di persuasione. L'ingegno di Nastagio trasforma una visione in un argomento." },
+      { titolo: "La paura come motore del consenso amoroso", testo: "Il finale della novella ha turbato molti lettori moderni: la fanciulla accetta Nastagio per paura, non per amore. La sua conversione è terroristica, non sentimentale. Boccaccio non sembra disturbato da questo: nella sua visione, il rifiuto crudele e ostinato dell'amore è un vizio che merita punizione, e la paura è uno strumento lecito di rieducazione. È una posizione eticamente ambigua, che la critica contemporanea ha giustamente messo in discussione." },
+      { titolo: "Echi danteschi e tradizione cortese", testo: "La foresta di Classe, il cavaliere in armi, la donna inseguita richiamano le selve dantesche e la tradizione dei poemi cavallereschi. Ma Boccaccio rovescia il registro: la foresta non è luogo di perdizione morale (come nella Commedia) ma teatro di una lezione pragmatica. I riferimenti colti sono filtrati attraverso la sensibilità borghese e narrativa dell'autore, che trasforma la visione in racconto e il racconto in strumento." }
+    ]
+  },
+  {
+    tab: "VI,4 · Chichibio",
+    giornata: "VI Giornata",
+    num: "Novella 4",
+    title: "Chichibio cuoco",
+    trama: `Chichibio, cuoco veneziano di Currado Gianfigliazzi, cucina una gru per il suo padrone. Una bella ragazza, Brunetta, gli chiede insistentemente una coscia della gru: Chichibio cede e la serve a tavola monca di una zampa. Currado, furioso, lo minaccia di punirlo. Chichibio risponde che le gru dormono su una zampa sola. Il giorno dopo Currado lo porta al fiume a verificare: le gru sono effettivamente appoggiate su una zampa. Chichibio fa rumore e le gru abbassano anche l'altra zampa. «E la vostra gru ieri sera aveva questa possibilità?» replica Currado. Chichibio, con una pronta risposta arguta, salva la pelle.`,
+    personaggi: "Chichibio (il cuoco dalla lingua pronta), Currado Gianfigliazzi (il padrone brusco), Brunetta (la ragazza golosamente persuasiva).",
+    temi: [
+      { titolo: "L'ingegno verbale come salvezza: il tema della VI giornata", testo: "La VI giornata è interamente dedicata a chi, con una risposta pronta e arguta, riesce a evitare una punizione o a uscire da una situazione difficile. Chichibio è il campione di questo tema: la sua battuta finale — «La vostra gru non aveva questa possibilità» — non è solo spiritosa, ma logicamente ineccepibile. L'arguzia non è intrattenimento frivolo, è uno strumento di sopravvivenza. Chi sa usare la parola governa il mondo." },
+      { titolo: "Il rapporto servo-padrone e il potere del linguaggio", testo: "Currado ha tutto il potere materiale: è il padrone, può punire Chichibio a suo piacimento. Eppure è il servo ad avere l'ultima parola — letteralmente. La battuta rovescia per un istante la gerarchia sociale: davanti all'arguzia perfetta, anche il potente deve cedere. Boccaccio valorizza l'intelligenza pratica indipendentemente dalla condizione sociale: l'ingegno non ha padroni." },
+      { titolo: "Il comico come veicolo di saggezza", testo: "La novella è breve, rapida, costruita con la precisione di un meccanismo a orologeria. Il ritmo narrativo è quello della commedia: tensione, capovolgimento, scioglimento brillante. Ma sotto il riso c'è una riflessione seria: la capacità di trasformare un errore in un argomento convincente è una forma di intelligenza che vale quanto la prudenza e la pianificazione. Boccaccio ridendo dice cose serissime." },
+      { titolo: "L'amore come causa caotica: Brunetta", testo: "Chichibio non è furbo per calcolo: è vittima di Brunetta, che lo convince a cedere la coscia della gru con le arti della seduzione. L'amore — anche in forma leggera e comica — è la causa prima del disordine. Sarà poi l'ingegno a rimettere ordine. Questa sequenza (Natura/amore che crea il problema, Ingegno che lo risolve) è uno schema ricorrente nel Decameron, qui declinato in chiave comica e quotidiana." }
+    ]
+  },
+  {
+    tab: "VI,10 · Frate Cipolla",
+    giornata: "VI Giornata",
+    num: "Novella 10",
+    title: "Frate Cipolla e la penna dell'Arcangelo Gabriele",
+    trama: `Frate Cipolla, frate di Sant'Antonio, promette ai fedeli di Certaldo di mostrare loro una penna dell'Arcangelo Gabriele caduta nell'Annunciazione. Due giovani burloni sostituiscono la reliquia con carboni. Frate Cipolla, senza perdersi d'animo, tiene un'orazione straordinaria e improvvisa una storia di pellegrinaggio ai confini del mondo, piena di luoghi fantastici, e poi afferma che i carboni sono quelli usati per arrostire san Lorenzo: quindi una reliquia ancora più preziosa! Il pubblico è abbagliato dall'eloquenza.`,
+    personaggi: "Frate Cipolla (il predicatore bugiardo ma brillante), Guccio Imbratta (il servo), i due burloni, i fedeli creduloni.",
+    temi: [
+      { titolo: "La retorica come arte dell'inganno e come arte pura", testo: "Il lungo discorso di frate Cipolla è una parodia geniale dei sermoni medievali: accumula nomi esotici inventati, luoghi fantastici, reliquie assurde con una logica narrativa interna perfettamente coerente. Ma è anche, paradossalmente, un capolavoro retorico autentico. Boccaccio qui celebra e deride allo stesso tempo l'arte del racconto: chi sa narrare, anche mentendo, produce un effetto di verità irresistibile." },
+      { titolo: "Satira del clero e della credulità popolare", testo: "Frate Cipolla è il simbolo del predicatore che sfrutta la fede popolare per arricchirsi e vivere comodamente. La sua abilità non è religiosa ma teatrale. I fedeli di Certaldo non hanno strumenti critici per valutare ciò che sentono: credono perché vogliono credere, perché l'eloquenza li abbaglia. Boccaccio non risparmia nessuno: né il frate impostori né il popolo credulone." },
+      { titolo: "Metanarratività: il racconto dentro il racconto", testo: "La novella di frate Cipolla è una delle più metaletterarie del Decameron: il protagonista è un narratore professionale, e la sua performance è un racconto dentro il racconto. Quando improvvisa la storia del pellegrinaggio, frate Cipolla sta facendo esattamente ciò che fa Boccaccio: inventare, sedurre, convincere. La distanza ironica tra autore e personaggio è sottilissima — e deliberata." },
+      { titolo: "Il capovolgimento come struttura comica", testo: "I due burloni pensano di smontare frate Cipolla sostituendo la reliquia. Ma il frate trasforma l'ostacolo in opportunità: i carboni diventano una reliquia ancora più preziosa. Questo capovolgimento istantaneo è il trionfo dell'ingegno sulla beffa: il beffato diventa beffatore. La struttura circolare — la beffa che si ritorce — è una delle forme narrative preferite di Boccaccio." }
+    ]
+  },
+  {
+    tab: "VIII,3 · Calandrino",
+    giornata: "VIII Giornata",
+    num: "Novella 3",
+    title: "Calandrino e l'elitropia",
+    trama: `Calandrino è un pittore fiorentino credulone, bersaglio preferito di due amici beffardi, Bruno e Buffalmacco. Gli raccontano che esiste una pietra magica — l'elitropia — che rende invisibili. I tre vanno al Mugnone a cercarla. Quando Calandrino trova una pietra pesante, gli amici fingono di non vederlo e lo prendono a sassate credendo di non averlo davanti. Calandrino torna a casa felice, convinto di essere invisibile. La moglie lo vede e lo saluta: la magia è «rotta». Calandrino la insulta; lei piange. Fine della beffa.`,
+    personaggi: "Calandrino (il pittore credulone), Bruno e Buffalmacco (i beffatori), la moglie di Calandrino.",
+    temi: [
+      { titolo: "La beffa come forma narrativa e morale", testo: "La beffa è uno dei generi più frequentati nel Decameron, e Calandrino ne è la vittima paradigmatica. La struttura della beffa presuppone sempre una disparità: chi beffa è più intelligente di chi è beffato. Ma in Boccaccio la beffa non è solo crudele: è anche una lezione. Calandrino crede nella magia, vuole poteri soprannaturali, non riflette criticamente — e viene punito per questa ingenuità con la moneta della credulità stessa." },
+      { titolo: "Superstizione e magia: il pensiero magico medievale", testo: "L'elitropia è una pietra reale della tradizione lapidaria medievale (le pietre erano classificate per le loro virtù magiche). Boccaccio conosce questa tradizione e la usa per costruire una beffa credibile: Calandrino è figlio del suo tempo, crede in ciò in cui crede la cultura popolare. La satira non è diretta solo a lui, ma a un intero sistema di credenze che Boccaccio guarda con occhio laico e razionalista." },
+      { titolo: "Il mondo degli artigiani fiorentini", testo: "Calandrino, Bruno e Buffalmacco sono pittori fiorentini: personaggi storici, colleghi di bottega, figure concrete di un ceto sociale specifico. Boccaccio ritrae con affetto e ironia il microcosmo dell'artigianato artistico fiorentino: i suoi litigi, le sue gerarchie informali, le sue goliardate. È uno dei ritratti sociologici più vivaci e precisi di tutta la letteratura medievale italiana." },
+      { titolo: "La moglie come limite del sogno: comicità domestica", testo: "Il finale è perfetto nella sua semplicità: Calandrino è convinto di essere invisibile, torna a casa trionfante — e la moglie lo vede. La realtà domestica smonta il sogno magico. La moglie non fa nulla di speciale: basta che esista. Calandrino la insulta furiosamente, quasi fosse colpa sua. La comicità della scena è sottile: il ridicolo non viene dall'esterno ma dall'interno della fantasia di Calandrino stesso." }
+    ]
+  },
+  {
+    tab: "X,10 · Griselda",
+    giornata: "X Giornata",
+    num: "Novella 10",
+    title: "Griselda (Gualtieri e Griselda)",
+    trama: `Gualtieri, marchese di Saluzzo, sceglie come sposa la povera contadina Griselda, di straordinaria virtù. Poi la sottopone a prove sempre più crudeli: finge di far uccidere i suoi figli, la rimanda a casa in camicia, annuncia di voler prendere una nuova moglie. Griselda supera tutto con umiltà assoluta e senza una parola di protesta. Alla fine Gualtieri rivela che era una prova: i figli sono vivi, riprende Griselda come moglie. La novella conclude il Decameron in modo ambiguo: è un elogio della pazienza o una denuncia della crudeltà?`,
+    personaggi: "Griselda (la donna paziente), Gualtieri (il marchese arbitrario), i due figli (tenuti nascosti).",
+    temi: [
+      { titolo: "L'ambiguità morale: elogio della virtù o denuncia della sopraffazione?", testo: "Questa è la novella più discussa e controversa del Decameron. Il narratore Dioneo la introduce già con un commento distaccato: Gualtieri agì «matta bestialitade». Boccaccio non esalta incondizionatamente Griselda: la usa per chiudere l'opera su un tono sospeso, ambiguo. La pazienza di Griselda è ammirevole o patologica? Gualtieri è un educatore severo o un tiranno? Il testo non risponde: costringe il lettore a scegliere." },
+      { titolo: "La nobiltà d'animo della donna povera", testo: "Griselda è una contadina, di estrazione sociale bassissima. Eppure si comporta con una dignità, una coerenza interiore e una grandezza d'animo che nessun nobile della novella possiede. È la dimostrazione più radicale della tesi boccacciana: la nobiltà è virtù, non sangue. Griselda è nobile senza saperlo, non perché qualcuno la proclami tale, ma perché agisce sempre secondo i valori più alti." },
+      { titolo: "Potere e sopraffazione: Gualtieri come tiranno domestico", testo: "Gualtieri esercita un potere assoluto e arbitrario sulla moglie. Non ha ragioni valide per le sue prove: lui stesso lo ammette alla fine. La sua è una dimostrazione di potere fine a se stessa. Letto in chiave moderna, Gualtieri è figura del controllo abusivo, della violenza psicologica sistematica mascherata da «prova d'amore». Boccaccio scrive nel XIV secolo, ma le dinamiche che descrive sono riconoscibili." },
+      { titolo: "Ricezione e fortuna critica: da Petrarca a oggi", testo: "Petrarca tradusse la novella in latino (Seniles XVII, 3) come exemplum di virtù cristiana, esaltando la pazienza di Griselda come modello di fede e obbedienza. Questa lettura edificante fu dominante per secoli. La critica moderna ha ribaltato la prospettiva, leggendo nella novella una critica al potere patriarcale. L'ambiguità del testo ha permesso entrambe le letture: è uno dei segni della sua straordinaria ricchezza." }
+    ]
+  }
+];
+
+// Render novelle
+const tabs = document.getElementById('novellaTabs');
+const contents = document.getElementById('novellaContents');
+novelle.forEach((n, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'novella-tab' + (i===0?' active':'');
+  btn.textContent = n.tab;
+  btn.onclick = () => {
+    document.querySelectorAll('.novella-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.novella-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('nc'+i).classList.add('active');
+  };
+  tabs.appendChild(btn);
+
+  const div = document.createElement('div');
+  div.id = 'nc'+i;
+  div.className = 'novella-content card' + (i===0?' active':'');
+
+  const temiHtml = Array.isArray(n.temi)
+    ? `<div class="temi-grid">${n.temi.map(t => `
+        <div class="tema-card">
+          <div class="tema-titolo">${t.titolo}</div>
+          <div class="tema-testo">${t.testo}</div>
+        </div>`).join('')}</div>`
+    : `<p>${n.temi}</p>`;
+
+  div.innerHTML = `
+    <div class="novella-meta">
+      <span class="badge badge-day">${n.giornata}</span>
+      <span class="badge badge-novella">${n.num}</span>
+    </div>
+    <h2 class="card-title">${n.title}</h2>
+    <div class="novella-section-label">📜 Trama</div>
+    <p>${n.trama}</p>
+    <div class="novella-section-label">👤 Personaggi</div>
+    <p>${n.personaggi}</p>
+    <div class="novella-section-label">🔑 Analisi dei Temi</div>
+    ${temiHtml}
+  `;
+  contents.appendChild(div);
+});
+
+// ── GLOSSARIO ──
+const glossTerms = [
+  // TERMINI GENERALI DELL'OPERA
+  { cat: "L'Opera", t: "Novella", d: "Racconto breve in prosa che narra un fatto singolo, spesso sorprendente o esemplare, con un intreccio lineare e un finale significativo. Dal latino <em>nova</em> (cosa nuova). Boccaccio eleva il genere a dignità letteraria pari all'epica e alla lirica." },
+  { cat: "L'Opera", t: "Cornice narrativa", d: "Struttura che contiene le cento novelle: dieci giovani fuggiti dalla Peste di Firenze si raccontano storie per dieci giorni in una villa di campagna. Boccaccio eredita il dispositivo dalla tradizione orientale (<em>Mille e una notte</em>) e lo rielabora in chiave storica e realistica." },
+  { cat: "L'Opera", t: "Brigata", d: "Il gruppo di dieci giovani narratori (sette donne e tre uomini: Pampinea, Fiammetta, Filomena, Emilia, Lauretta, Neifile, Elissa, Panfilo, Filostrato, Dioneo) che fuggono la Peste e si raccontano novelle. Sono il pubblico interno modello dell'opera." },
+  { cat: "L'Opera", t: "Proemio", d: "Introduzione dell'opera in cui Boccaccio dedica il libro alle <em>«graziosissime donne innamorate»</em> come consolazione alle pene d'amore. Stabilisce il patto narrativo e la finalità del testo: diletto e utilità." },
+  { cat: "L'Opera", t: "Prencipe Galeotto", d: "Sottotitolo del Decameron: allude al personaggio arturiano che fece da intermediario tra Lancillotto e Ginevra. Indica il ruolo seducente del libro stesso, capace di avvicinare i lettori come un galante mediatore d'amore." },
+  { cat: "L'Opera", t: "Dioneo", d: "Il più vivace dei narratori maschili della brigata, dotato del privilegio speciale di raccontare sempre l'ultima novella della giornata svincolato dal tema comune. Spesso narra le novelle più audaci e comicamente irriverenti." },
+  // CONCETTI TEMATICI
+  { cat: "Temi e Concetti", t: "Fortuna", d: "Forza cieca e imprevedibile che governa le vicende umane, assegnando e togliendo ricchezze e fortune senza logica apparente. Centrale nelle novelle di Landolfo Rufolo (II,4) e Andreuccio da Perugia (II,5): chi sa resistere ai rovesci della Fortuna e sfruttarne i capricci, trionfa." },
+  { cat: "Temi e Concetti", t: "Ingegno", d: "Intelligenza pratica, prontezza di spirito e capacità di trovare soluzioni creative in situazioni difficili. È il valore supremo del Decameron. Esemplificato da frate Cipolla (VI,10) che trasforma una beffa in trionfo oratorio, e da Chichibio (VI,4) che salva la pelle con una battuta fulminante." },
+  { cat: "Temi e Concetti", t: "Nobiltà d'animo", d: "Concetto fondante dell'etica boccacciana: la vera nobiltà non è ereditaria ma si acquisisce con le virtù morali, l'intelligenza e la generosità. Teorizzata da Ghismunda (IV,1) nel suo discorso al padre, incarnata da Federigo degli Alberighi (V,9) e da Griselda (X,10)." },
+  { cat: "Temi e Concetti", t: "Beffa", d: "Inganno ben congegnato a danno di uno stolto, avaro o presuntuoso. Forma narrativa cardine del Decameron, con funzione insieme comica e morale: punisce la stupidità e celebra l'ingegno. Protagonista la beffa nell'Elitropia di Calandrino (VIII,3), nella penna di frate Cipolla (VI,10), nella gru di Chichibio (VI,4)." },
+  { cat: "Temi e Concetti", t: "Natura", d: "Insieme agli istinti fondamentali dell'uomo, soprattutto amore e desiderio, che non possono essere soppressi dalle convenzioni sociali o religiose. La Natura è uno dei tre motori del Decameron (con Fortuna e Ingegno): in Lisabetta (IV,5), in Ghismunda (IV,1) e in Nastagio (V,8) l'amore naturale si scontra con le imposizioni sociali." },
+  { cat: "Temi e Concetti", t: "Relativismo morale", d: "Atteggiamento tipico di Boccaccio che non giudica i comportamenti umani secondo una morale rigida, ma li osserva con sguardo laico e curioso. Emblematica la novella di ser Ciappelletto (I,1): il peggiore dei peccatori diventa santo per acclamazione popolare, senza che Boccaccio intervenga con un giudizio esplicito." },
+  // TERMINI DELLE SINGOLE NOVELLE
+  { cat: "I,1 — Ciappelletto", t: "Confessione (parodia della)", d: "Sacramento cattolico che prevede il riconoscimento sincero dei propri peccati davanti a un sacerdote. In I,1 ser Ciappelletto ne fa una parodia brillante e sacrilega, inventando una vita virtuosa inesistente. La confessione diventa spettacolo teatrale e strumento di autopromozione postuma." },
+  { cat: "I,1 — Ciappelletto", t: "Venerazione dei santi", d: "Pratica religiosa cattolica medievale di invocare la protezione di figure santificate dalla Chiesa. La novella di ser Ciappelletto la satireggia mostrando come basti una confessione convincente per essere venerati come santi: la fede popolare si basa sull'apparenza e sulla narrazione, non sulla realtà." },
+  { cat: "II,4 — Landolfo", t: "Pirateria", d: "Attività di predazione in mare su navi altrui. In II,4 Landolfo Rufolo, rovinato dalla concorrenza commerciale a Cipro, si dà alla pirateria contro le navi turche. Boccaccio la descrive senza condannarla: è una scelta pragmatica di sopravvivenza, coerente con lo sguardo laico e non moralistico dell'opera." },
+  { cat: "II,4 — Landolfo", t: "Naufragio", d: "Affondamento di una nave, con la conseguente dispersione in mare dei naufraghi. Topos letterario frequente nella narrativa medievale (e classica: si pensi all'Odissea). In II,4 il naufragio di Landolfo è il punto più basso della sua fortuna, da cui risale aggrappandosi alla cassa di rubini. Il mare è lo spazio per eccellenza della Fortuna imprevedibile." },
+  { cat: "II,5 — Andreuccio", t: "Furto sacrilego", d: "Reato che viola insieme la legge civile e quella religiosa, profanando luoghi o oggetti sacri. In II,5 Andreuccio partecipa al furto del rubino dal sepolcro dell'arcivescovo di Napoli. La scena è al tempo stesso grottesca, comica e dissacrante: il corpo del prelato viene trattato come un oggetto, la morte come sfondo di una farsa." },
+  { cat: "IV,1 — Ghismunda", t: "Discorso retorico", d: "Argomentazione articolata e formalmente costruita secondo le regole dell'oratoria classica. Il discorso di Ghismunda al padre Tancredi (IV,1) è il più alto esempio di retorica in volgare del Decameron: con logica serrata, Ghismunda difende il diritto all'amore e la nobiltà d'animo di Guiscardo. Anticipa la dignità oratoria dell'Umanesimo." },
+  { cat: "IV,1 — Ghismunda", t: "Coppa d'oro", d: "Oggetto simbolico nella novella IV,1: Tancredi invia alla figlia il cuore di Guiscardo in una coppa d'oro. La coppa diventa il contenitore del lutto e dell'amore: Ghismunda vi versa il veleno e la beve. È uno degli oggetti più carichi di significato simbolico di tutto il Decameron: amore, morte e sacrificio si fondono in un unico gesto." },
+  { cat: "IV,5 — Lisabetta", t: "Vaso di basilico", d: "Oggetto-simbolo della novella IV,5: Lisabetta nasconde la testa dell'amato Lorenzo in un vaso di basilico che innaffia con le sue lacrime. Il basilico — erba aromatica associata alla morte in alcune tradizioni popolari meridionali — cresce rigoglioso grazie al nutrimento della testa in putrefazione. È la metafora più potente dell'opera: l'amore che sopravvive alla morte trasformandosi in rito." },
+  { cat: "IV,5 — Lisabetta", t: "Ballata popolare", d: "Componimento lirico di origine popolare, destinato al canto e alla danza. Boccaccio dichiara che la storia di Lisabetta era già nota come ballata siciliana prima che lui la trascrivesse. Questa dichiarazione di fonte orale conferisce alla novella un'aura di autenticità folklorica e colloca Boccaccio come raccoglitore della memoria culturale popolare." },
+  { cat: "V,8 — Nastagio", t: "Contrappasso", d: "Principio della giustizia poetica per cui la pena corrisponde per analogia o opposizione al peccato commesso in vita. Mutuato da Dante, Boccaccio lo usa in V,8: la donna che in vita fu crudele con l'amante è condannata a subire in eterno, nel bosco di Classe, la stessa violenza che infliggeva emotivamente. Il soprannaturale diventa strumento di giustizia." },
+  { cat: "V,8 — Nastagio", t: "Bosco di Classe", d: "Luogo reale nei pressi di Ravenna (la pineta di Classe, ancora esistente), teatro della visione soprannaturale nella novella V,8. La scelta di un luogo geograficamente identificabile rafforza l'effetto realistico della narrazione boccacciana: il soprannaturale irrompe non in un paesaggio fittizio ma in un bosco reale, noto ai lettori dell'epoca." },
+  { cat: "V,9 — Federigo", t: "Falcone", d: "Uccello da caccia di pregio, ultimo bene rimasto a Federigo degli Alberighi (V,9). Il falcone è l'oggetto simbolico più ricco di significati del Decameron: rappresenta la vita aristocratica, l'orgoglio, la fedeltà amorosa e infine il sacrificio totale. Uccidendolo per nutrire Monna Giovanna, Federigo dà il tutto per il tutto — e proprio questo gesto lo rende degno di essere amato." },
+  { cat: "V,9 — Federigo", t: "Amor cortese", d: "Codice sentimentale e letterario elaborato dalla lirica provenzale (XII sec.) che prevede l'amore come servizio disinteressato verso una donna superiore, spesso irraggiungibile. Boccaccio riprende e trasforma questo codice in V,9: Federigo non è un trovatore che canta la sua pena, ma un uomo concreto che agisce. La cortesia si misura in gesti, non in rime." },
+  { cat: "VI,4 — Chichibio", t: "Pronta risposta (motto)", d: "Battuta arguta e immediata con cui un personaggio riesce a uscire da una situazione difficile o a rovesciare una accusa. È il tema centrale della VI giornata. In VI,4 la risposta di Chichibio — le gru dormono su una zampa e la sua non aveva questa possibilità ieri sera — è logicamente ineccepibile e comicamente perfetta: un capolavoro di retorica istantanea." },
+  { cat: "VI,10 — Frate Cipolla", t: "Reliquia", d: "Oggetto sacro (parte del corpo di un santo o oggetto a lui appartenuto) venerato nella tradizione cattolica medievale. In VI,10 frate Cipolla promette ai fedeli una penna dell'Arcangelo Gabriele, poi sostituita dai burloni con carboni. La novella satireggia il commercio delle reliquie, fenomeno ampiamente diffuso e criticato nel Trecento." },
+  { cat: "VI,10 — Frate Cipolla", t: "Predica (parodia della)", d: "Discorso religioso tenuto da un frate o sacerdote per istruire e edificare i fedeli. In VI,10 il sermone di frate Cipolla è una parodia brillante del genere: accumula nomi esotici inventati, luoghi fantastici, reliquie assurde con una logica interna perfettamente coerente, dimostrando che l'eloquenza può produrre effetti di verità senza alcun fondamento reale." },
+  { cat: "VIII,3 — Calandrino", t: "Elitropia", d: "Pietra magica descritta nei lapidari medievali (trattati sulle proprietà delle pietre) come capace di rendere invisibile chi la porta. In VIII,3 Bruno e Buffalmacco usano questa credenza per beffare Calandrino. La novella satireggia il pensiero magico medievale: Calandrino è vittima di una superstizione reale, condivisa dalla cultura popolare del suo tempo." },
+  { cat: "VIII,3 — Calandrino", t: "Lapidario", d: "Testo medievale che cataloga le pietre preziose e attribuisce loro proprietà magiche, mediche e simboliche. Il genere ha radici nell'antichità (Plinio il Vecchio) e fiorisce nel Medioevo. Boccaccio lo conosce e lo usa in VIII,3 per costruire la beffa dell'elitropia su basi culturalmente credibili per i lettori del suo tempo." },
+  { cat: "X,10 — Griselda", t: "Prova (di obbedienza)", d: "Serie di prove sempre più crudeli a cui Gualtieri sottopone la moglie Griselda (X,10) per verificarne la fedeltà e l'obbedienza assoluta. Le prove sono: la finta uccisione dei figli, il ripudio pubblico, l'annuncio di nuove nozze. La struttura della prova ha radici nella letteratura biblica (Giobbe) e nell'agiografia. In Boccaccio è ambigua: elogio della virtù o denuncia della sopraffazione?" },
+  { cat: "X,10 — Griselda", t: "Matta bestialitade", d: "Espressione usata dal narratore Dioneo per definire il comportamento di Gualtieri nella novella X,10. È uno dei rari casi in cui la voce narrante interna al Decameron si pronuncia esplicitamente su un personaggio. L'espressione rivela l'ambiguità boccacciana: Griselda è ammirata, ma Gualtieri è condannato — almeno a livello retorico — come portatore di una crudeltà irrazionale." }
+];
+
+const glossCats = [...new Set(glossTerms.map(g => g.cat))];
+const gg = document.getElementById('glossaryGrid');
+
+// Render grouped by category
+glossCats.forEach(cat => {
+  const catTerms = glossTerms.filter(g => g.cat === cat);
+  const catDiv = document.createElement('div');
+  catDiv.style.cssText = 'grid-column: 1 / -1; margin-top: 1.25rem; margin-bottom: 0.25rem;';
+  catDiv.innerHTML = `<div style="font-family:'Cinzel',serif;font-size:0.75rem;text-transform:uppercase;letter-spacing:0.18em;color:var(--crimson);border-bottom:1px solid var(--gold);padding-bottom:0.4rem;font-weight:700;">${cat}</div>`;
+  gg.appendChild(catDiv);
+  catTerms.forEach(g => {
+    const el = document.createElement('div');
+    el.className = 'gloss-item';
+    el.innerHTML = `<div class="gloss-term">${g.t}</div><div class="gloss-def">${g.d}</div>`;
+    gg.appendChild(el);
+  });
+});
+
+// ── QUIZ ──
+const questions = [
+  // STRUTTURA E CORNICE
+  { q: "Cosa significa il termine 'Decameron'?", opts: ["Opera in dieci libri","Opera dei dieci giorni","Opera in dieci atti","Opera del decennio"], ans: 1 },
+  { q: "In quale periodo Boccaccio compose il Decameron?", opts: ["1300–1310","1321–1330","1349–1351","1365–1370"], ans: 2 },
+  { q: "Quante novelle compongono il Decameron?", opts: ["50","75","100","120"], ans: 2 },
+  { q: "Da quante persone è composta la 'brigata'?", opts: ["7","8","10","12"], ans: 2 },
+  { q: "Quante sono le donne della brigata?", opts: ["5","6","7","8"], ans: 2 },
+  { q: "Quale evento storico fa da sfondo alla cornice narrativa?", opts: ["La caduta di Costantinopoli","La Peste Nera del 1348","La battaglia di Poitiers","Il Grande Scisma"], ans: 1 },
+  { q: "Qual è il sottotitolo del Decameron?", opts: ["Liber novarum","Prencipe Galeotto","Cento novelle antiche","De mulieribus claris"], ans: 1 },
+  { q: "Quale narratore ha il privilegio di scegliere liberamente il tema della sua novella?", opts: ["Panfilo","Filostrato","Dioneo","Pampinea"], ans: 2 },
+  { q: "Quante giornate hanno tema libero?", opts: ["Una","Due","Tre","Nessuna"], ans: 1 },
+  { q: "A chi è dedicato il Decameron nel Proemio?", opts: ["Ai mercanti fiorentini","Ai principi italiani","Alle donne innamorate","Al re di Napoli"], ans: 2 },
+  // NOVELLE
+  { q: "Nella novella I,1, ser Ciappelletto in punto di morte cosa fa?", opts: ["Confessa sinceramente tutti i suoi crimini","Si finge sant'uomo per ingannare il confessore","Rifiuta di confessarsi e muore impenitente","Fugge dalla città travestito da frate"], ans: 1 },
+  { q: "Andreuccio da Perugia (II,5) si reca a Napoli per comprare cosa?", opts: ["Gioielli","Stoffe di seta","Cavalli","Spezie"], ans: 2 },
+  { q: "In quale novella Landolfo Rufolo si dà alla pirateria dopo aver perso il suo capitale commerciale?", opts: ["II,3","II,4","II,5","II,9"], ans: 1 },
+  { q: "Cosa trova Landolfo Rufolo nella cassa che lo tiene a galla dopo il naufragio?", opts: ["Monete d'oro","Documenti commerciali","Rubini e pietre preziose","Vesti pregiate"], ans: 2 },
+  { q: "Ghismunda (IV,1) difende la sua scelta dell'amante con quale argomento fondamentale?", opts: ["La nobiltà d'animo vale più della nobiltà di sangue","L'amore è un dono divino irresistibile","Il padre non ha diritto di interferire nella vita di una vedova","Era già vedova e dunque libera per legge"], ans: 0 },
+  { q: "Come muore Ghismunda nella novella IV,1?", opts: ["Di dolore dopo la morte del padre","Bevendo un veleno sciolto nel vino nella coppa con il cuore di Guiscardo","Gettandosi da una torre del castello","Uccisa dal padre Tancredi"], ans: 1 },
+  { q: "In quale novella una fanciulla nasconde la testa dell'amato ucciso in un vaso di basilico?", opts: ["IV,1 — Ghismunda","IV,5 — Lisabetta da Messina","IV,9 — Il cuore mangiato","V,9 — Federigo degli Alberighi"], ans: 1 },
+  { q: "Chi uccide Lorenzo nella novella di Lisabetta da Messina (IV,5)?", opts: ["Il padre di Lisabetta","I tre fratelli di Lisabetta","Un rivale in amore","Il padrone di Lorenzo"], ans: 1 },
+  { q: "Nella novella V,9, Federigo degli Alberighi cucina il suo falcone per quale motivo?", opts: ["Per nutrirsi perché è povero","Per offrire un pranzo degno all'ospite Monna Giovanna non avendo altro","Per venderne la carne al mercato","Per fare un dono al figlio malato di Monna Giovanna"], ans: 1 },
+  { q: "Come si conclude la novella di Federigo degli Alberighi (V,9)?", opts: ["Federigo muore in povertà","Monna Giovanna sposa Federigo ammirata dalla sua nobiltà d'animo","Federigo recupera il patrimonio grazie al falcone","Monna Giovanna rifiuta Federigo e si risposa con un uomo ricco"], ans: 1 },
+  { q: "Nella novella V,8, cosa vede Nastagio degli Onesti nel bosco di Classe?", opts: ["Un angelo che gli predice il futuro","Un cavaliere fantasma che ogni venerdì insegue e uccide una donna","Una processione di anime del Purgatorio","Una donna che piange sull'amante morto"], ans: 1 },
+  { q: "Qual è la funzione narrativa della visione soprannaturale nella novella di Nastagio (V,8)?", opts: ["Spaventare Nastagio e farlo fuggire dalla città","Convincere la fanciulla crudele ad accettare Nastagio come marito","Rivelare a Nastagio il tradimento della fanciulla","Punire direttamente la fanciulla dei Traversari"], ans: 1 },
+  { q: "Frate Cipolla (VI,10) afferma di mostrare ai fedeli di Certaldo cosa?", opts: ["Una spina della Corona di Cristo","La penna dell'Arcangelo Gabriele","Un osso di san Pietro","Una lacrima della Vergine Maria"], ans: 1 },
+  { q: "Cosa trovano i burloni al posto della reliquia nella borsa di frate Cipolla?", opts: ["Monete false","Carboni","Paglia","Un pezzo di legno marcio"], ans: 1 },
+  { q: "Nella novella VI,4, Chichibio come giustifica davanti al padrone Currado la gru servita con una sola zampa?", opts: ["Dice che l'altra zampa era bruciata nella cottura","Afferma che le gru dormono su una zampa sola","Dà la colpa al fornaio","Dice che qualcuno l'ha rubata prima del pranzo"], ans: 1 },
+  { q: "Come conclude Chichibio la disputa con Currado davanti alle gru del fiume?", opts: ["Ammette il furto e chiede perdono","Fa notare che le gru del fiume hanno due zampe, ma la sua non aveva questa possibilità ieri sera","Scappa e non torna più","Convince Currado che quella gru era malata"], ans: 1 },
+  { q: "Calandrino (VIII,3) cerca al Mugnone quale pietra magica?", opts: ["La pietra filosofale","L'elitropia","La smeraldite","La cornalina"], ans: 1 },
+  { q: "Perché l'elitropia 'perde il potere' quando Calandrino torna a casa?", opts: ["Il sole è tramontato","Ha attraversato un ruscello","La moglie lo vede e lo saluta","L'ha persa lungo la strada"], ans: 2 },
+  { q: "Griselda (X,10) è di quale estrazione sociale prima di sposare Gualtieri?", opts: ["Figlia di un mercante benestante","Figlia di un cavaliere decaduto","Povera contadina","Orfana di un notaio di villaggio"], ans: 2 },
+  { q: "Chi tradusse in latino la novella di Griselda (X,10) come exemplum di virtù cristiana?", opts: ["Dante","Petrarca","Brunetto Latini","Leonardo Bruni"], ans: 1 },
+  // TEMI E CONCETTI
+  { q: "Quali sono i tre motori dell'azione narrativa nel Decameron?", opts: ["Fede, Speranza e Carità","Fortuna, Natura e Ingegno","Amore, Guerra e Commercio","Ragione, Virtù e Fortuna"], ans: 1 },
+  { q: "Quale giornata è dedicata agli amori con esito tragico?", opts: ["II giornata","III giornata","IV giornata","V giornata"], ans: 2 },
+  { q: "La X giornata ha come tema centrale...", opts: ["Le beffe reciproche tra uomini e donne","La magnificenza e la liberalità","Le avventure di mare con lieto fine","La critica al clero corrotto"], ans: 1 },
+  { q: "Quale concetto boccacciano si contrappone alla visione medievale della nobiltà ereditaria?", opts: ["La grazia divina elargita ai battezzati","La nobiltà d'animo acquisita con le virtù","La ricchezza mercantile come segno di elezione","La forza fisica come prova di valore"], ans: 1 },
+  { q: "Quale autore inglese si ispirò al Decameron per i 'Canterbury Tales'?", opts: ["John Milton","Geoffrey Chaucer","William Shakespeare","Edmund Spenser"], ans: 1 },
+  // LINGUA E STILE
+  { q: "Su quale modello linguistico Boccaccio costruisce la prosa del Decameron?", opts: ["Il latino ecclesiastico medievale","La prosa latina ciceroniana classica","Il provenzale dei trovatori","Il latino tardo di Sant'Agostino"], ans: 1 },
+  { q: "Quale studioso del Cinquecento canonizzò Boccaccio come modello assoluto per la prosa italiana?", opts: ["Machiavelli","Ariosto","Pietro Bembo","Baldassarre Castiglione"], ans: 2 },
+  { q: "Come si definisce la caratteristica sintattica più tipica della prosa boccacciana?", opts: ["Periodo breve e asindeto","Periodo ampio e latineggiante con numerose subordinate","Stile nominale privo di verbi","Prevalenza del discorso diretto"], ans: 1 },
+  { q: "Cosa si intende per 'polifonia stilistica' nel Decameron?", opts: ["L'uso di più lingue diverse all'interno dell'opera","La capacità di Boccaccio di usare registri diversi — tragico, comico, lirico, satirico — a seconda della novella","Il fatto che più narratori raccontino la stessa storia","L'alternanza tra prosa e versi all'interno del testo"], ans: 1 },
+  { q: "Qual è la struttura narrativa a tre livelli del Decameron?", opts: ["Boccaccio autore / narratore del Proemio / dieci narratori della brigata","Boccaccio / Dante / Petrarca come voci poetiche","Cornice / novelle / morale finale","Narratore onnisciente / personaggi / lettore"], ans: 0 }
+];
+
+let current = 0;
+let answers = new Array(40).fill(null);
+let showResult = false;
+
+function renderQuiz() {
+  if (showResult) {
+    document.getElementById('quizCard').style.display = 'none';
+    document.getElementById('quizNav').style.display = 'none';
+    document.getElementById('quizProgress').style.display = 'none';
+    document.querySelector('.quiz-progress-bar').style.display = 'none';
+    const score = answers.filter((a,i) => a === questions[i].ans).length;
+    document.getElementById('finalNum').textContent = score;
+    document.getElementById('finalMsg').textContent = score >= 35 ? '🏆 Eccellente! Conosci il Decameron come Boccaccio stesso!' :
+      score >= 28 ? '👏 Ottimo! Una conoscenza solida dell\'opera.' :
+      score >= 20 ? '📚 Buono! Ripassando le novelle puoi fare ancora meglio.' :
+      '📖 Continua a studiare: il Decameron ha molto da offrirti!';
+    document.getElementById('quizFinalScore').style.display = 'block';
+    return;
+  }
+
+  const q = questions[current];
+  const score = answers.filter((a,i) => a !== null && a === questions[i].ans).length;
+  document.getElementById('quizProgress').textContent = `Domanda ${current+1} di 40`;
+  document.getElementById('quizFill').style.width = ((current+1)/40*100) + '%';
+  document.getElementById('quizScore').textContent = `✓ ${score} corrette`;
+
+  const answered = answers[current] !== null;
+  let html = `<div class="quiz-q-num">DOMANDA ${current+1} / 40</div>
+    <div class="quiz-q-text">${q.q}</div>
+    <div class="quiz-options">`;
+  const letters = ['A','B','C','D'];
+  q.opts.forEach((opt, i) => {
+    let cls = 'quiz-option';
+    if (answered) {
+      cls += ' disabled';
+      if (i === q.ans) cls += ' correct';
+      else if (i === answers[current] && answers[current] !== q.ans) cls += ' wrong';
+    }
+    html += `<div class="${cls}" onclick="selectAnswer(${i})">
+      <span class="opt-letter">${letters[i]}</span>
+      <span>${opt}</span>
+    </div>`;
+  });
+  html += `</div>`;
+  if (answered) {
+    const correct = answers[current] === q.ans;
+    html += `<div class="quiz-feedback ${correct?'correct':'wrong'}">${correct ? '✓ Risposta corretta!' : `✗ Risposta errata. La risposta corretta era: <strong>${q.opts[q.ans]}</strong>`}</div>`;
+  }
+  document.getElementById('quizCard').innerHTML = html;
+  document.getElementById('btnPrev').disabled = current === 0;
+  document.getElementById('btnNext').textContent = current === 39 ? 'Vedi risultato →' : 'Successiva →';
+}
+
+function selectAnswer(i) {
+  if (answers[current] !== null) return;
+  answers[current] = i;
+  renderQuiz();
+}
+
+function quizNav(dir) {
+  if (dir === 1 && current === 39) {
+    showResult = true;
+    renderQuiz();
+    return;
+  }
+  current = Math.max(0, Math.min(39, current + dir));
+  renderQuiz();
+}
+
+function restartQuiz() {
+  current = 0;
+  answers = new Array(40).fill(null);
+  showResult = false;
+  document.getElementById('quizCard').style.display = '';
+  document.getElementById('quizNav').style.display = '';
+  document.getElementById('quizProgress').style.display = '';
+  document.querySelector('.quiz-progress-bar').style.display = '';
+  document.getElementById('quizFinalScore').style.display = 'none';
+  renderQuiz();
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
